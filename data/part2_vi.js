@@ -46,7 +46,15 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Số cổ phần tối thiểu để chắc chắn giành N ghế (Biểu quyết tích lũy)",
             latex: String.raw`\text{Số CP tối thiểu} = \left\lfloor \frac{N \times S}{M + 1} \right\rfloor + 1 \quad \left(\text{số nguyên nhỏ nhất lớn hơn hẳn } \frac{N \times S}{M + 1}\right)`,
-            note: String.raw`Sách giáo khoa thường viết gọn $\frac{N \times S}{M + 1} + 1$. Nếu $\frac{N \times S}{M + 1}$ là số nguyên chẵn, cộng thêm $1$ cho ra đáp án đúng; nếu là số thập phân, lấy phần nguyên $\lfloor \cdot \rfloor + 1$ (tức làm tròn lên số nguyên tiếp theo lớn hơn hẳn tỷ số đó).`
+            note: String.raw`Sách giáo khoa thường viết gọn $\frac{N \times S}{M + 1} + 1$. Nếu $\frac{N \times S}{M + 1}$ là số nguyên chẵn, cộng thêm $1$ cho ra đáp án đúng; nếu là số thập phân, lấy phần nguyên $\lfloor \cdot \rfloor + 1$ (tức làm tròn lên số nguyên tiếp theo lớn hơn hẳn tỷ số đó).`,
+            variables: [
+              { symbol: String.raw`N`, meaning: "Số ghế Hội đồng quản trị bạn muốn chắc chắn giành được" },
+              { symbol: String.raw`S`, meaning: "Tổng số cổ phần có quyền biểu quyết đang lưu hành" },
+              { symbol: String.raw`M`, meaning: "Tổng số ghế Hội đồng quản trị được đưa ra bầu trong kỳ" },
+              { symbol: String.raw`\lfloor \cdot \rfloor`, meaning: "Hàm lấy phần nguyên (làm tròn xuống số nguyên gần nhất)" }
+            ],
+            meaning: String.raw`Mỗi cổ phần có $M$ phiếu và có thể dồn hết cho một nhóm ứng viên, nên để đánh bại bạn ở cả $N$ ghế, phe đối lập phải phân bổ đủ phiếu để thắng $M + 1 - N$ ghế sao cho mỗi ghế của họ nhận nhiều phiếu hơn ghế yếu nhất của bạn. Chia tổng $S$ cổ phần thành $M + 1$ khối bằng nhau: khi bạn nắm **nhiều hơn hẳn $N$ khối** (tức vượt qua mốc $\frac{N \times S}{M + 1}$ ít nhất $1$ cổ phần), tổng số phiếu của phe còn lại dù chia đều cho $M + 1 - N$ ứng viên vẫn chắc chắn thua số phiếu của từng ứng viên bên bạn. Cộng thêm $1$ ngay cả khi phép chia vừa chẵn là để phá thế hòa phiếu.`,
+            whenToUse: String.raw`Dùng khi đề bài hỏi "cần tối thiểu bao nhiêu cổ phần" để đảm bảo trúng $N$ ghế dưới cơ chế **biểu quyết tích lũy (cumulative voting)**. Mẹo nhớ: mẫu số là $M + 1$ chứ không phải $M$, và nếu $\frac{N \times S}{M + 1}$ chia hết thì tuyệt đối không được quên cộng $1$.`
           }
         ]
       },
@@ -128,12 +136,40 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Điểm hòa vốn kinh doanh (theo sản lượng & doanh thu)",
             latex: String.raw`Q_{BE} = \frac{FC}{P - VC}, \qquad S_{BE} = Q_{BE} \times P = \frac{FC}{1 - \frac{VC}{P}}`,
-            note: String.raw`$P$ là giá bán đơn vị, $VC$ là biến phí đơn vị, $FC$ là định phí hoạt động.`
+            note: String.raw`$P$ là giá bán đơn vị, $VC$ là biến phí đơn vị, $FC$ là định phí hoạt động.`,
+            variables: [
+              { symbol: String.raw`Q_{BE}`, meaning: "Sản lượng hòa vốn kinh doanh (đơn vị sản phẩm)" },
+              { symbol: String.raw`S_{BE}`, meaning: "Doanh thu hòa vốn kinh doanh (tiền)" },
+              { symbol: String.raw`FC`, meaning: "Tổng định phí hoạt động (Fixed Operating Costs)" },
+              { symbol: String.raw`P`, meaning: "Giá bán mỗi đơn vị sản phẩm" },
+              { symbol: String.raw`VC`, meaning: "Biến phí mỗi đơn vị sản phẩm" }
+            ],
+            meaning: String.raw`Mỗi sản phẩm bán ra tạo ra phần **số dư đảm phí** $(P - VC)$ dùng để bù đắp định phí hoạt động $FC$. Chia tổng định phí $FC$ cho số dư đảm phí đơn vị $(P - VC)$ cho biết cần bán đúng bao nhiêu sản phẩm để $\text{EBIT} = 0$. Nhân thêm giá $P$ (hoặc chia $FC$ cho tỷ lệ số dư đảm phí $1 - \frac{VC}{P}$) sẽ ra ngay doanh thu hòa vốn $S_{BE}$.`,
+            whenToUse: String.raw`Dùng khi đề hỏi sản lượng hoặc doanh thu để $\text{EBIT} = 0$ (hòa vốn hoạt động / kinh doanh). Lưu ý $FC$ ở đây **không** bao gồm lãi vay $I$ hay cổ tức ưu đãi $PD$.`
           },
           {
             label: "Độ bẩy hoạt động (DOL)",
             latex: String.raw`\text{DOL} = \frac{\%\Delta \text{EBIT}}{\%\Delta \text{Sales}} = \frac{Q(P - VC)}{Q(P - VC) - FC} = \frac{\text{EBIT} + FC}{\text{EBIT}}`,
-            note: String.raw`$\text{DOL}$ càng lớn khi doanh nghiệp càng gần điểm hòa vốn và giảm dần khi sản lượng vượt xa $Q_{BE}$.`
+            note: String.raw`$\text{DOL}$ càng lớn khi doanh nghiệp càng gần điểm hòa vốn và giảm dần khi sản lượng vượt xa $Q_{BE}$.`,
+            variables: [
+              { symbol: String.raw`\text{DOL}`, meaning: "Độ bẩy hoạt động (Degree of Operating Leverage) tại mức sản lượng Q" },
+              { symbol: String.raw`Q`, meaning: "Sản lượng tiêu thụ hiện tại" },
+              { symbol: String.raw`\text{EBIT}`, meaning: "Lợi nhuận trước lãi vay và thuế = Q(P - VC) - FC" },
+              { symbol: String.raw`FC`, meaning: "Định phí hoạt động" }
+            ],
+            meaning: String.raw`Vì định phí $FC$ không đổi khi sản lượng tăng, toàn bộ phần số dư đảm phí tăng thêm từ doanh thu mới chảy thẳng vào $\text{EBIT}$, làm $\text{EBIT}$ biến động mạnh hơn doanh thu theo tỷ lệ $\frac{\text{Số dư đảm phí}}{\text{EBIT}} = \frac{\text{EBIT} + FC}{\text{EBIT}}$. Nếu doanh nghiệp không có định phí hoạt động ($FC = 0$), $\text{DOL} = 1$ (không có khuếch đại).`,
+            whenToUse: String.raw`Dùng khi biết $Q, P, VC, FC$ (hoặc biết $\text{EBIT}$ và $FC$, hoặc biết $\%\Delta \text{Sales}$ và $\%\Delta \text{EBIT}$). Mẹo: khi sản lượng nằm ngay trên $Q_{BE}$ một chút, $\text{DOL}$ rất lớn; khi bán dưới $Q_{BE}$ ($\text{EBIT} < 0$), $\text{DOL}$ mang dấu âm.`
+          },
+          {
+            label: "Công thức rút gọn DOL theo hòa vốn & Sản lượng mục tiêu EBIT",
+            latex: String.raw`\text{DOL} = \frac{Q}{Q - Q_{BE}}, \qquad Q_{\text{mục tiêu}} = \frac{FC + \text{EBIT}}{P - VC}`,
+            note: String.raw`Hai công thức giải nhanh rất hay gặp trong ngân hàng đề thi UEH khi đề cho sẵn $Q_{BE}$ hoặc yêu cầu tìm sản lượng $Q$ để đạt mức $\text{EBIT}$ mục tiêu.`,
+            variables: [
+              { symbol: String.raw`Q_{BE}`, meaning: "Sản lượng hòa vốn kinh doanh = FC / (P - VC)" },
+              { symbol: String.raw`Q_{\text{mục tiêu}}`, meaning: "Sản lượng cần bán để đạt mức EBIT cho trước" }
+            ],
+            meaning: String.raw`Thay $FC = Q_{BE}(P - VC)$ vào công thức $\text{DOL} = \frac{Q(P-VC)}{Q(P-VC) - Q_{BE}(P-VC)}$ rồi rút gọn $(P - VC)$ ở tử và mẫu, ta thu được $\text{DOL} = \frac{Q}{Q - Q_{BE}}$ — cho thấy độ bẩy hoạt động chỉ phụ thuộc khoảng cách tương đối so với điểm hòa vốn. Tương tự, từ $\text{EBIT} = Q(P - VC) - FC$, chuyển vế giải ra $Q = \frac{FC + \text{EBIT}}{P - VC}$.`,
+            whenToUse: String.raw`Dùng $\text{DOL} = \frac{Q}{Q - Q_{BE}}$ khi đề chỉ cho $Q$ và $Q_{BE}$ mà không cho $P, VC, FC$; dùng $Q = \frac{FC + \text{EBIT}}{P - VC}$ khi đề cho $\text{EBIT}$ mục tiêu (hoặc cho $\text{DOL}$ và $Q_{BE}$) rồi bắt tìm ngược $Q$.`
           }
         ]
       },
@@ -144,17 +180,42 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Độ bẩy tài chính (DFL)",
             latex: String.raw`\text{DFL} = \frac{\%\Delta \text{EPS}}{\%\Delta \text{EBIT}} = \frac{\text{EBIT}}{\text{EBIT} - I - \frac{PD}{1 - T}}`,
-            note: String.raw`Nếu không có cổ phiếu ưu đãi ($PD = 0$), $\text{DFL} = \frac{\text{EBIT}}{\text{EBIT} - I}$.`
+            note: String.raw`Nếu không có cổ phiếu ưu đãi ($PD = 0$), $\text{DFL} = \frac{\text{EBIT}}{\text{EBIT} - I}$.`,
+            variables: [
+              { symbol: String.raw`\text{DFL}`, meaning: "Độ bẩy tài chính (Degree of Financial Leverage) tại mức EBIT hiện tại" },
+              { symbol: String.raw`\text{EBIT}`, meaning: "Lợi nhuận trước lãi vay và thuế" },
+              { symbol: String.raw`I`, meaning: "Chi phí lãi vay phải trả trong kỳ (trước thuế)" },
+              { symbol: String.raw`PD`, meaning: "Cổ tức cổ phiếu ưu đãi phải trả trong kỳ (sau thuế)" },
+              { symbol: String.raw`T`, meaning: "Thuế suất thuế thu nhập doanh nghiệp" }
+            ],
+            meaning: String.raw`Lãi vay $I$ được trừ trực tiếp vào $\text{EBIT}$ trước khi tính thuế nên không cần điều chỉnh thuế, trong khi cổ tức ưu đãi $PD$ được trích từ lợi nhuận **sau thuế** nên để còn $PD$ sau khi nộp thuế suất $T$, doanh nghiệp phải tạo ra $\frac{PD}{1 - T}$ lợi nhuận trước thuế. Do đó $\text{EBIT} - I - \frac{PD}{1 - T}$ chính là phần thu nhập trước thuế thực sự thuộc về cổ đông thường; khi $\text{EBIT}$ tăng $1\%$, thu nhập thuộc cổ đông thường (và $\text{EPS}$) tăng mạnh hơn theo tỷ số $\text{DFL}$.`,
+            whenToUse: String.raw`Dùng khi đề hỏi mức độ nhạy của $\text{EPS}$ trước biến động $\text{EBIT}$, hoặc cho $I, PD, T$ và $\text{EBIT}$ để tính $\text{DFL}$. Cảnh giác: nếu $PD = 0$ thì $T$ không xuất hiện trong công thức $\text{DFL}$; hễ có $PD > 0$ thì bắt buộc chia $PD$ cho $(1 - T)$.`
           },
           {
             label: "Độ bẩy tổng hợp (DTL)",
             latex: String.raw`\text{DTL} = \text{DOL} \times \text{DFL} = \frac{\%\Delta \text{EPS}}{\%\Delta \text{Sales}} = \frac{Q(P - VC)}{Q(P - VC) - FC - I - \frac{PD}{1 - T}}`,
-            note: String.raw`Đo tác động cộng hưởng của cả $FC$ và $(I, PD)$ lên $\text{EPS}$ khi doanh thu đổi $1\%$.`
+            note: String.raw`Đo tác động cộng hưởng của cả $FC$ và $(I, PD)$ lên $\text{EPS}$ khi doanh thu đổi $1\%$.`,
+            variables: [
+              { symbol: String.raw`\text{DTL}`, meaning: "Độ bẩy tổng hợp (Degree of Total Leverage)" },
+              { symbol: String.raw`\text{DOL}`, meaning: "Độ bẩy hoạt động tại sản lượng Q" },
+              { symbol: String.raw`\text{DFL}`, meaning: "Độ bẩy tài chính tại mức EBIT tương ứng" },
+              { symbol: String.raw`FC, I, PD`, meaning: "Định phí hoạt động, lãi vay và cổ tức ưu đãi" }
+            ],
+            meaning: String.raw`Doanh số đổi $1\%$ làm $\text{EBIT}$ đổi $\text{DOL}\%$, và sự thay đổi đó tiếp tục được nhân qua $\text{DFL}$ lần để ra biến động của $\text{EPS}$, nên độ bẩy tổng hợp là **tích** $\text{DOL} \times \text{DFL}$. Khi viết dưới dạng đầy đủ, tử số là tổng số dư đảm phí $Q(P - VC)$ còn mẫu số đã trừ trọn cả định phí hoạt động lẫn toàn bộ định phí tài chính quy đổi trước thuế.`,
+            whenToUse: String.raw`Dùng để dự báo trực tiếp $\%\Delta \text{EPS} = \text{DTL} \times \%\Delta \text{Sales}$ hoặc tìm $\text{DTL}$ khi đề cho $\text{DOL}$ và $\text{DFL}$ (hoặc ngược lại: biết $\text{DTL}$ và $\text{DOL}$ để suy ra $\text{DFL} = \text{DTL} / \text{DOL}$).`
           },
           {
             label: "Điểm hòa vốn tài chính (Financial Breakeven Point)",
             latex: String.raw`\text{EBIT}_{\text{fin BE}} = I + \frac{PD}{1 - T}`,
-            note: String.raw`Là mức $\text{EBIT}$ tại đó $\text{EPS} = 0$ (lợi nhuận hoạt động vừa đủ trả lãi vay và cổ tức ưu đãi quy đổi trước thuế).`
+            note: String.raw`Là mức $\text{EBIT}$ tại đó $\text{EPS} = 0$ (lợi nhuận hoạt động vừa đủ trả lãi vay và cổ tức ưu đãi quy đổi trước thuế).`,
+            variables: [
+              { symbol: String.raw`\text{EBIT}_{\text{fin BE}}`, meaning: "Mức EBIT hòa vốn tài chính (điểm cắt trục hoành trên đồ thị EBIT–EPS)" },
+              { symbol: String.raw`I`, meaning: "Lãi vay cố định hàng năm" },
+              { symbol: String.raw`PD`, meaning: "Cổ tức cổ phiếu ưu đãi hàng năm" },
+              { symbol: String.raw`T`, meaning: "Thuế suất thuế TNDN" }
+            ],
+            meaning: String.raw`Đặt tử số của $\text{EPS} = \frac{(\text{EBIT} - I)(1 - T) - PD}{N} = 0$ rồi giải ra $\text{EBIT}$, ta được $\text{EBIT} - I = \frac{PD}{1 - T} \implies \text{EBIT}_{\text{fin BE}} = I + \frac{PD}{1 - T}$. Đây chính là mức $\text{EBIT}$ tối thiểu để trả hết nghĩa vụ tài chính cố định trước khi cổ đông thường bắt đầu có thu nhập dương.`,
+            whenToUse: String.raw`Dùng khi đề hỏi mức $\text{EBIT}$ để $\text{EPS} = 0$ (hoặc tìm hoành độ giao điểm của đường EBIT–EPS với trục $\text{EBIT}$).`
           }
         ],
         table: {
@@ -252,7 +313,16 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Điểm bàng quan EBIT–EPS",
             latex: String.raw`\frac{(\text{EBIT}^* - I_A)(1 - T_C) - PD_A}{N_A} = \frac{(\text{EBIT}^* - I_B)(1 - T_C) - PD_B}{N_B}`,
-            note: String.raw`Minh họa bảng trên: Tổng tài sản 1.000.000 USD, $T_C = 0$; Phương án U gồm 100.000 CP @ 10 USD; Phương án L gồm 500.000 USD nợ @ $8\%$ ($I = 40.000\text{ USD}$) + 50.000 CP. *Mẹo thi nhanh*: Nếu $PD_A = PD_B = 0$ và cùng thuế suất $T_C$, nhân tử $(1 - T_C)$ triệt tiêu ở hai vế nên $\text{EBIT}^*$ không phụ thuộc thuế suất!`
+            note: String.raw`Minh họa bảng trên: Tổng tài sản 1.000.000 USD, $T_C = 0$; Phương án U gồm 100.000 CP @ 10 USD; Phương án L gồm 500.000 USD nợ @ $8\%$ ($I = 40.000\text{ USD}$) + 50.000 CP. *Mẹo thi nhanh*: Nếu $PD_A = PD_B = 0$ và cùng thuế suất $T_C$, nhân tử $(1 - T_C)$ triệt tiêu ở hai vế nên $\text{EBIT}^*$ không phụ thuộc thuế suất!`,
+            variables: [
+              { symbol: String.raw`\text{EBIT}^*`, meaning: "Mức EBIT bàng quan mà hai phương án cho cùng EPS" },
+              { symbol: String.raw`I_A, I_B`, meaning: "Chi phí lãi vay của Phương án A và Phương án B" },
+              { symbol: String.raw`PD_A, PD_B`, meaning: "Cổ tức cổ phiếu ưu đãi của Phương án A và Phương án B" },
+              { symbol: String.raw`N_A, N_B`, meaning: "Số cổ phần thường đang lưu hành sau tài trợ của mỗi phương án" },
+              { symbol: String.raw`T_C`, meaning: "Thuế suất thuế thu nhập doanh nghiệp" }
+            ],
+            meaning: String.raw`Mỗi vế của phương trình chính là công thức $\text{EPS}$ của một phương án tài trợ. Phương án dùng nhiều nợ hơn có chi phí lãi vay $I$ cao hơn nhưng số cổ phần chia sẻ $N$ nhỏ hơn (vì không phải phát hành thêm CP hoặc mua lại bớt CP), tạo ra đường EPS dốc hơn. Giải phương trình cho $\text{EBIT}^*$ xác định đúng ngưỡng cắt nhau: trên $\text{EBIT}^*$ chọn phương án nhiều nợ cho EPS cao hơn, dưới $\text{EBIT}^*$ chọn phương án ít nợ hơn.`,
+            whenToUse: String.raw`Dùng khi đề cho 2 phương án huy động vốn (ví dụ: 100% cổ phiếu vs. phát hành nợ + cổ phiếu) và hỏi mức $\text{EBIT}$ để hai phương án có cùng $\text{EPS}$. Nếu $PD = 0$, bỏ luôn $(1 - T_C)$ để giải cực nhanh.`
           }
         ]
       },
@@ -266,12 +336,40 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Định đề MM I (Không thuế)",
             latex: String.raw`V_L = V_U = \frac{\text{EBIT}}{R_0}`,
-            note: String.raw`Cấu trúc vốn không ảnh hưởng đến giá trị doanh nghiệp ($R_0$ là chi phí sử dụng vốn của doanh nghiệp không vay nợ).`
+            note: String.raw`Cấu trúc vốn không ảnh hưởng đến giá trị doanh nghiệp ($R_0$ là chi phí sử dụng vốn của doanh nghiệp không vay nợ).`,
+            variables: [
+              { symbol: String.raw`V_L`, meaning: "Tổng giá trị doanh nghiệp có vay nợ (Levered Firm = D + E)" },
+              { symbol: String.raw`V_U`, meaning: "Tổng giá trị doanh nghiệp không vay nợ (Unlevered Firm)" },
+              { symbol: String.raw`\text{EBIT}`, meaning: "Lợi nhuận hoạt động kỳ vọng mỗi năm (vĩnh viễn)" },
+              { symbol: String.raw`R_0`, meaning: "Chi phí vốn cổ phần không vay nợ (tỷ suất sinh lợi đòi hỏi của tài sản)" }
+            ],
+            meaning: String.raw`Khi không có thuế và chi phí giao dịch, tổng dòng tiền tạo ra từ tài sản mỗi năm vẫn là $\text{EBIT}$ bất kể doanh nghiệp chia cho chủ nợ hay cổ đông theo tỷ lệ nào. Vì nhà đầu tư có thể tự vay/cho vay cá nhân (*đòn bẩy tự tạo*) để tái tạo cùng cấu trúc rủi ro, giá trị của công ty có nợ $V_L$ phải bằng đúng giá trị công ty không nợ $V_U$.`,
+            whenToUse: String.raw`Dùng trong thế giới MM không có thuế ($T_C = 0$) để tính nhanh tổng giá trị doanh nghiệp từ $\text{EBIT}$ và $R_0$ (hoặc $\text{WACC}$), từ đó suy ra giá trị vốn chủ sở hữu $E = V_L - D$.`
           },
           {
             label: "Định đề MM II & WACC (Không thuế)",
             latex: String.raw`R_E = R_0 + \frac{D}{E}(R_0 - R_D), \qquad \text{WACC} = \frac{E}{V}R_E + \frac{D}{V}R_D = R_0`,
-            note: String.raw`Nợ ưu tiên nhận dòng tiền an toàn trước nên phần còn lại cho cổ đông rủi ro hơn, đẩy $R_E$ tăng tuyến tính theo $D/E$ và giữ $\text{WACC}$ không đổi.`
+            note: String.raw`Nợ ưu tiên nhận dòng tiền an toàn trước nên phần còn lại cho cổ đông rủi ro hơn, đẩy $R_E$ tăng tuyến tính theo $D/E$ và giữ $\text{WACC}$ không đổi.`,
+            variables: [
+              { symbol: String.raw`R_E`, meaning: "Chi phí vốn chủ sở hữu có đòn bẩy (Cost of Levered Equity)" },
+              { symbol: String.raw`R_0`, meaning: "Chi phí sử dụng vốn không vay nợ (= WACC trong thế giới không thuế)" },
+              { symbol: String.raw`R_D`, meaning: "Chi phí nợ vay trước thuế (Cost of Debt)" },
+              { symbol: String.raw`D / E`, meaning: "Tỷ số nợ trên vốn chủ sở hữu theo giá trị thị trường" }
+            ],
+            meaning: String.raw`Trọng số bình quân gia quyền của chi phí vốn tài sản luôn cố định bằng $R_0 = \frac{E}{D+E}R_E + \frac{D}{D+E}R_D$; biến đổi đại số phương trình này ra ngay $R_E = R_0 + \frac{D}{E}(R_0 - R_D)$. Điều này chứng minh rằng khi tăng nợ có chi phí rẻ $R_D < R_0$, phần rủi ro tài chính tăng thêm đẩy $R_E$ lên một lượng vừa khít để $\text{WACC}$ hoàn toàn không giảm.`,
+            whenToUse: String.raw`Dùng khi biết $R_0, R_D, D/E$ để tìm $R_E$, hoặc đề cho $R_E$, $\text{WACC}$ (= $R_0$) và $D/E$ để giải ngược tìm lãi suất nợ $R_D$ trong bài toán không thuế.`
+          },
+          {
+            label: "Mẹo UEH: Quy đổi tỷ trọng D/E ↔ D/V và giải ngược R_D (Không thuế)",
+            latex: String.raw`\frac{D}{V} = \frac{D/E}{1 + D/E}, \qquad \frac{D}{E} = \frac{D/V}{1 - D/V}, \qquad R_D = R_0 - \frac{E}{D}(R_E - R_0)`,
+            note: String.raw`Cực kỳ hữu ích cho các câu trắc nghiệm UEH (như ngân hàng 240 câu): đề thường cho tỷ trọng nợ $D/V$ (ví dụ $40\%$) nhưng bắt tính $R_E$ (cần $D/E$), hoặc cho $R_E, \text{WACC}, D/E$ để tìm ngược $R_D$.`,
+            variables: [
+              { symbol: String.raw`D / V`, meaning: "Tỷ trọng nợ trên tổng giá trị doanh nghiệp (V = D + E)" },
+              { symbol: String.raw`D / E`, meaning: "Tỷ số nợ trên vốn chủ sở hữu" },
+              { symbol: String.raw`R_D`, meaning: "Lãi suất nợ vay giải ngược từ MM II không thuế" }
+            ],
+            meaning: String.raw`Vì $V = D + E$, chia cả tử và mẫu của $\frac{D}{D+E}$ cho $E$ sẽ ra $\frac{D/E}{1 + D/E}$ (ví dụ $D/E = 1 \implies D/V = 50\%$; $D/V = 40\% \implies D/E = 0.4/0.6 = 2/3$). Tương tự, chuyển vế công thức MM II không thuế $R_E - R_0 = \frac{D}{E}(R_0 - R_D)$ sẽ giải ngay ra $R_D = R_0 - \frac{E}{D}(R_E - R_0)$ (với $R_0 = \text{WACC}$).`,
+            whenToUse: String.raw`Dùng ngay khi đề bài trộn lẫn giữa tỷ lệ $D/V$ và $D/E$, hoặc hỏi ngược chi phí nợ $R_D$ khi đã cho $R_E$, $\text{WACC}$ và đòn bẩy $D/E$ (với giả định không thuế).`
           }
         ]
       },
@@ -282,17 +380,43 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Định đề MM I (Có thuế TNDN)",
             latex: String.raw`V_L = V_U + T_C D \qquad \text{với } V_U = \frac{\text{EBIT}(1 - T_C)}{R_0}`,
-            note: String.raw`Lưu ý bắt buộc nhân $\text{EBIT}$ với $(1 - T_C)$ khi tính $V_U$ trong môi trường có thuế.`
+            note: String.raw`Lưu ý bắt buộc nhân $\text{EBIT}$ với $(1 - T_C)$ khi tính $V_U$ trong môi trường có thuế.`,
+            variables: [
+              { symbol: String.raw`V_L`, meaning: "Giá trị doanh nghiệp có vay nợ khi có thuế TNDN" },
+              { symbol: String.raw`V_U`, meaning: "Giá trị doanh nghiệp không vay nợ sau thuế" },
+              { symbol: String.raw`T_C`, meaning: "Thuế suất thuế thu nhập doanh nghiệp" },
+              { symbol: String.raw`D`, meaning: "Giá trị thị trường của nợ vay vĩnh viễn" },
+              { symbol: String.raw`T_C D`, meaning: "Hiện giá lá chắn thuế từ lãi vay (PV of Interest Tax Shield)" }
+            ],
+            meaning: String.raw`Mỗi năm doanh nghiệp trả lãi $R_D D$ và được khấu trừ thuế nên tiết kiệm $T_C R_D D$ tiền thuế; vì dòng tiết kiệm thuế này có rủi ro tương đương nợ vay, chiết khấu vĩnh viễn theo $R_D$ cho giá trị đúng bằng $\frac{T_C R_D D}{R_D} = T_C D$. Do đó, tổng chiếc bánh giá trị của công ty có nợ lớn hơn công ty không nợ đúng bằng $T_C D$ (phần giảm được từ thuế nộp cho Nhà nước).`,
+            whenToUse: String.raw`Dùng khi có thuế suất TNDN $T_C > 0$ và nợ vay vĩnh viễn $D$. Luôn tính $V_U = \frac{\text{EBIT}(1 - T_C)}{R_0}$ trước rồi mới cộng thêm $T_C D$ để ra $V_L$.`
           },
           {
             label: "Định đề MM II (Có thuế TNDN)",
             latex: String.raw`R_E = R_0 + \frac{D}{E}(1 - T_C)(R_0 - R_D)`,
-            note: String.raw`Lá chắn thuế hấp thụ bớt rủi ro nên độ dốc của $R_E$ giảm đi theo nhân tử $(1 - T_C)$.`
+            note: String.raw`Lá chắn thuế hấp thụ bớt rủi ro nên độ dốc của $R_E$ giảm đi theo nhân tử $(1 - T_C)$.`,
+            variables: [
+              { symbol: String.raw`R_E`, meaning: "Chi phí vốn chủ sở hữu có đòn bẩy (khi có thuế TNDN)" },
+              { symbol: String.raw`R_0`, meaning: "Chi phí sử dụng vốn không vay nợ" },
+              { symbol: String.raw`R_D`, meaning: "Chi phí nợ vay trước thuế" },
+              { symbol: String.raw`D / E`, meaning: "Tỷ số nợ trên vốn chủ sở hữu theo giá trị thị trường (E = V_L - D)" },
+              { symbol: String.raw`T_C`, meaning: "Thuế suất thuế TNDN" }
+            ],
+            meaning: String.raw`Từ cân bằng giá trị $V_L = V_U + T_C D = D + E$, dòng tiền sau thuế của tài sản $V_U$ cộng dòng tiền lá chắn thuế $T_C D$ phải bằng tổng thu nhập chia cho chủ nợ và cổ đông. Vì Nhà nước gián tiếp chia sẻ tỷ lệ $T_C$ rủi ro thông qua lá chắn thuế, rủi ro còn lại đổ lên vốn chủ sở hữu bị giảm bớt theo hệ số $(1 - T_C)$ — khiến $R_E$ vẫn tăng theo $D/E$ nhưng **chậm hơn** so với trường hợp không thuế.`,
+            whenToUse: String.raw`Dùng khi tính $R_E$ trong bài toán có thuế $T_C > 0$. Chú ý: phải dùng $E = V_L - D$ (tức $E$ đã bao gồm phần giá trị tăng thêm $T_C D$) và đừng quên nhân tử $(1 - T_C)$!`
           },
           {
             label: "WACC có lá chắn thuế",
             latex: String.raw`\text{WACC} = \frac{E}{V_L}R_E + \frac{D}{V_L}R_D(1 - T_C) = R_0\left(1 - \frac{T_C D}{V_L}\right)`,
-            note: String.raw`Vì chi phí nợ sau thuế là $R_D(1 - T_C)$, $\text{WACC}$ giảm liên tục khi tăng tỷ trọng nợ.`
+            note: String.raw`Vì chi phí nợ sau thuế là $R_D(1 - T_C)$, $\text{WACC}$ giảm liên tục khi tăng tỷ trọng nợ.`,
+            variables: [
+              { symbol: String.raw`\text{WACC}`, meaning: "Chi phí sử dụng vốn bình quân gia quyền sau thuế" },
+              { symbol: String.raw`E / V_L, D / V_L`, meaning: "Trọng số thị trường của Vốn CSH và Nợ trên tổng giá trị V_L" },
+              { symbol: String.raw`R_D(1 - T_C)`, meaning: "Chi phí nợ vay sau thuế" },
+              { symbol: String.raw`T_C`, meaning: "Thuế suất thuế TNDN" }
+            ],
+            meaning: String.raw`Vì lãi vay tạo lá chắn thuế nên chi phí thực của nợ là $R_D(1 - T_C)$ thay vì $R_D$, đồng thời $R_E$ tăng chậm hơn nhờ $(1 - T_C)$, kết quả là $\text{WACC}$ giảm xuống thấp hơn $R_0$ mỗi khi vay thêm nợ. Công thức rút gọn $R_0\left(1 - \frac{T_C D}{V_L}\right)$ cho phép tính ngay $\text{WACC}$ mà không cần tính qua $R_E$, và kiểm chứng $\frac{\text{EBIT}(1 - T_C)}{\text{WACC}} = V_L$.`,
+            whenToUse: String.raw`Dùng để tính $\text{WACC}$ khi có $E, D, V_L, R_E, R_D, T_C$, hoặc dùng công thức rút gọn $R_0\left(1 - \frac{T_C D}{V_L}\right)$ khi đề không cho trực tiếp $R_E$ và $R_D$.`
           }
         ]
       }
@@ -381,7 +505,16 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Mức giảm giá ngày không hưởng quyền",
             latex: String.raw`\Delta P = P_{\text{cum}} - P_{\text{ex}} = D \cdot \frac{1 - T_D}{1 - T_{CG}} \qquad \left(\text{Nếu không có thuế cá nhân: } P_{\text{ex}} = P_{\text{cum}} - D\right)`,
-            note: String.raw`$T_D$ là thuế suất thuế cổ tức cá nhân, $T_{CG}$ là thuế suất lãi vốn. Nếu $T_D > T_{CG}$, giá giảm **ít hơn** $D$.`
+            note: String.raw`$T_D$ là thuế suất thuế cổ tức cá nhân, $T_{CG}$ là thuế suất lãi vốn. Nếu $T_D > T_{CG}$, giá giảm **ít hơn** $D$.`,
+            variables: [
+              { symbol: String.raw`\Delta P`, meaning: "Mức sụt giảm thị giá cổ phiếu ngay tại ngày giao dịch không hưởng quyền" },
+              { symbol: String.raw`P_{\text{cum}}`, meaning: "Giá cổ phiếu ngay trước ngày không hưởng quyền (có hưởng cổ tức)" },
+              { symbol: String.raw`P_{\text{ex}}`, meaning: "Giá cổ phiếu tại ngày giao dịch không hưởng quyền" },
+              { symbol: String.raw`D`, meaning: "Cổ tức tiền mặt trên mỗi cổ phần" },
+              { symbol: String.raw`T_D, T_{CG}`, meaning: "Thuế suất cá nhân đánh trên cổ tức và trên lãi vốn (capital gains)" }
+            ],
+            meaning: String.raw`Ở trạng thái cân bằng không có cơ hội kinh doanh chênh lệch giá, một nhà đầu tư biên phải bàng quan giữa việc (1) bán cổ phiếu trước ngày không hưởng quyền để nhận lãi vốn $(P_{\text{cum}} - P_{\text{ex}})(1 - T_{CG})$ hay (2) giữ qua ngày không hưởng quyền để hưởng cổ tức sau thuế $D(1 - T_D)$. Cân bằng hai mức thu nhập sau thuế này cho $\Delta P(1 - T_{CG}) = D(1 - T_D) \implies \Delta P = D\frac{1 - T_D}{1 - T_{CG}}$.`,
+            whenToUse: String.raw`Dùng khi đề cho giá $P_{\text{cum}}$ (hoặc $P_0$), cổ tức $D$ và hỏi giá điều chỉnh $P_{\text{ex}}$ vào ngày không hưởng quyền. Nếu đề không nhắc tới thuế cá nhân (hoặc $T_D = T_{CG}$), giá giảm đúng bằng $D$.`
           }
         ]
       },
@@ -390,7 +523,8 @@ window.TCDN_DATA.chapters.push(
         intuition: String.raw`Trong thị trường hoàn hảo (không thuế, không chi phí phát hành), chính sách cổ tức không ảnh hưởng đến giá trị công ty hay tài sản cổ đông: ai cần tiền mặt có thể bán bớt cổ phiếu, ai không cần có thể dùng cổ tức mua thêm cổ phiếu (**cổ tức tự tạo** — *homemade dividends*). Tương tự, **mua lại cổ phiếu quỹ** (*share repurchase*) và **chia cổ tức tiền mặt** tạo ra tổng tài sản cổ đông **giống hệt nhau** trong thị trường không ma sát.`,
         bullets: [
           String.raw`**Cổ tức tiền mặt**: Giá cổ phiếu giảm xuống $P_{\text{ex}} = P_0 - D$; số lượng cổ phiếu giữ nguyên.`,
-          String.raw`**Mua lại cổ phiếu quỹ**: Công ty dùng tiền mặt dư thừa mua lại cổ phiếu tại giá $P_0$, làm số cổ phiếu lưu hành giảm đi nên giá cổ phiếu giữ nguyên ở $P_0$ còn **EPS tăng lên** (cùng lợi nhuận chia cho ít cổ phiếu hơn). Lưu ý: EPS tăng do mua lại cổ phiếu **không** tự tạo thêm tài sản trong thị trường hoàn hảo!`
+          String.raw`**Mua lại cổ phiếu quỹ**: Công ty dùng tiền mặt dư thừa mua lại cổ phiếu tại giá $P_0$, làm số cổ phiếu lưu hành giảm đi nên giá cổ phiếu giữ nguyên ở $P_0$ còn **EPS tăng lên** (cùng lợi nhuận chia cho ít cổ phiếu hơn). Lưu ý: EPS tăng do mua lại cổ phiếu **không** tự tạo thêm tài sản trong thị trường hoàn hảo!`,
+          String.raw`**Tác động lên Bảng cân đối & Các tỷ số tài chính (Dạng câu hỏi phổ biến tại UEH)**: Khi dùng tiền mặt mua lại cổ phiếu quỹ: **(1) Tổng tài sản giảm** (tiền mặt giảm), **(2) Vốn chủ sở hữu giảm** (cổ phiếu quỹ tăng), **(3) EPS tăng** (số lượng cổ phần lưu hành giảm), và **(4) Tỷ số $P/E = \frac{P}{\text{EPS}}$ có xu hướng giảm** nếu thị giá $P$ giữ nguyên không đổi (trong khi một số đáp án trắc nghiệm UEH kinh điển chỉ xét trực tiếp 3 tác động đầu lên tài sản, vốn CSH và EPS).`
         ]
       },
       {
@@ -408,7 +542,15 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Điều chỉnh số cổ phiếu, thị giá & EPS khi trả cổ tức CP / chia tách (tỷ lệ tăng thêm s)",
             latex: String.raw`N_{\text{new}} = N_{\text{old}}(1 + s), \qquad P_{\text{new}} = \frac{P_{\text{old}}}{1 + s}, \qquad \text{EPS}_{\text{new}} = \frac{\text{EPS}_{\text{old}}}{1 + s}`,
-            note: String.raw`Ví dụ: cổ tức bằng cổ phiếu $20\%$ có $s = 0.20$ (hệ số $1.20$); chia tách 3-for-1 có $1 + s = 3$. Tổng giá trị vốn hóa và tỷ lệ P/E không đổi.`
+            note: String.raw`Ví dụ: cổ tức bằng cổ phiếu $20\%$ có $s = 0.20$ (hệ số $1.20$); chia tách 3-for-1 có $1 + s = 3$. Tổng giá trị vốn hóa và tỷ lệ P/E không đổi.`,
+            variables: [
+              { symbol: String.raw`N_{\text{old}}, N_{\text{new}}`, meaning: "Số cổ phần đang lưu hành trước và sau khi chia cổ tức cổ phiếu / chia tách" },
+              { symbol: String.raw`P_{\text{old}}, P_{\text{new}}`, meaning: "Thị giá mỗi cổ phần trước và sau điều chỉnh" },
+              { symbol: String.raw`\text{EPS}_{\text{old}}, \text{EPS}_{\text{new}}`, meaning: "Thu nhập trên mỗi cổ phần trước và sau điều chỉnh" },
+              { symbol: String.raw`s`, meaning: "Tỷ lệ cổ phần tăng thêm (ví dụ cổ tức CP 20% thì s = 0,20; tách 2-for-1 thì 1 + s = 2)" }
+            ],
+            meaning: String.raw`Cả trả cổ tức bằng cổ phiếu lẫn chia tách cổ phiếu đều không làm thay đổi tài sản hay dòng tiền của doanh nghiệp, nên tổng vốn hóa thị trường $N_{\text{new}} \times P_{\text{new}} = N_{\text{old}} \times P_{\text{old}}$ và tổng lợi nhuận ròng giữ nguyên tuyệt đối. Khi số lượng cổ phần tăng thêm hệ số $(1 + s)$, cả giá cổ phiếu lẫn $\text{EPS}$ bắt buộc phải giảm tỷ lệ nghịch đúng bằng $\frac{1}{1 + s}$.`,
+            whenToUse: String.raw`Dùng khi đề cho tỷ lệ cổ tức bằng cổ phiếu ($s\%$), chia tách cổ phiếu ($a\text{-for-}b \implies 1 + s = a/b$), hoặc gộp cổ phiếu ngược ($1\text{-for-}k \implies 1 + s = 1/k$).`
           }
         ]
       }
