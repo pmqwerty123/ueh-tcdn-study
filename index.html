@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UEH Tài chính Doanh nghiệp — Ôn thi KTHP (Ross &amp; Gitman)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('tcdn_theme');
+        if (savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand" role="button" tabindex="0" id="brand-home" title="Về Tổng quan &amp; Lộ trình">
+        <div class="brand-badge">UEH</div>
+        <div class="brand-text">
+          <span class="brand-title">Tài chính Doanh nghiệp</span>
+          <span class="brand-sub">Ross 12e &amp; Gitman • KTHP</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="overview" type="button">
+          <span class="nav-icon" aria-hidden="true">🧭</span>
+          <span>Tổng quan</span>
+        </button>
+        <button class="nav-btn" data-view="chapters" type="button">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span>Học 12 Chương</span>
+        </button>
+        <button class="nav-btn" data-view="formulas" type="button">
+          <span class="nav-icon" aria-hidden="true">∑</span>
+          <span>Bảng Công thức</span>
+        </button>
+        <button class="nav-btn" data-view="flashcards" type="button">
+          <span class="nav-icon" aria-hidden="true">🗂️</span>
+          <span>Flashcards</span>
+        </button>
+        <button class="nav-btn" data-view="calculators" type="button">
+          <span class="nav-icon" aria-hidden="true">🧮</span>
+          <span>Máy tính</span>
+        </button>
+        <button class="nav-btn" data-view="exam" type="button">
+          <span class="nav-icon" aria-hidden="true">📝</span>
+          <span>Thi thử &amp; Bài tập</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Chuyển chế độ sáng/tối" title="Chuyển chế độ Sáng / Tối">
+          <span id="theme-icon">🌙</span>
+          <span class="theme-label" id="theme-label">Tối</span>
+        </button>
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Đang khởi tạo học liệu Tài chính Doanh nghiệp UEH...</p>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Hệ thống ôn tập UEH <strong>Tài chính Doanh nghiệp</strong> — Chạy offline 100% không cần server.</span>
+      <span class="footer-meta">Ross Corporate Finance (Ch 1–5, 15, 16, 19, 26–28) &amp; Gitman (Ch 13)</span>
+    </div>
+  </footer>
+
+  <script src="data/part1_vi.js"></script>
+  <script src="data/part2_vi.js"></script>
+  <script src="data/part3_vi.js"></script>
+  <script src="data/quiz_vi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
