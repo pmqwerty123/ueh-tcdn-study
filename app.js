@@ -2057,6 +2057,16 @@
         </div>
 
         <div class="mcq-question">${formatRichText(q.question)}</div>
+        ${
+          q.table && Array.isArray(q.table.headers) && Array.isArray(q.table.rows)
+            ? `<div class="table-wrap" style="margin:0.75rem 0 1rem;">
+                 <table class="data-table">
+                   <thead><tr>${q.table.headers.map((h) => `<th>${formatRichText(h)}</th>`).join('')}</tr></thead>
+                   <tbody>${q.table.rows.map((row) => `<tr>${row.map((cell) => `<td>${formatRichText(cell)}</td>`).join('')}</tr>`).join('')}</tbody>
+                 </table>
+               </div>`
+            : ''
+        }
 
         <div class="mcq-options">
           ${letters
