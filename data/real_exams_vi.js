@@ -5,7 +5,7 @@ window.TCDN_DATA.examSets.push(
   {
     id: "ueh-de-1",
     title: "Đề thi thật UEH — Đề 1",
-    subtitle: "24 câu trắc nghiệm KTHP UEH (kèm lời giải chi tiết đã kiểm chứng)",
+    subtitle: "24 câu trắc nghiệm KTHP UEH (kèm lời giải chi tiết)",
     category: "real",
     badge: "Đề thật UEH",
     durationMinutes: 45,
@@ -424,11 +424,11 @@ window.TCDN_DATA.examSets.push(
   {
     id: "ueh-de-2",
     title: "Đề thi thật UEH — Đề 2",
-    subtitle: "24 câu trắc nghiệm KTHP UEH (Câu 1–4, 6–25 trong đề gốc, đã đánh số lại 1–24)",
+    subtitle: "24 câu trắc nghiệm KTHP UEH — Đề số 2 (kèm lời giải chi tiết)",
     category: "real",
     badge: "Đề thật UEH",
     durationMinutes: 45,
-    sourceNote: "Nguồn: PDF Đề 1–2 TCDN UEH (đề gốc nhảy từ Câu 4 sang Câu 6)",
+    sourceNote: "Nguồn: PDF Đề 1–2 TCDN UEH",
     questions: [
       {
         id: "de2-q1",
@@ -843,11 +843,11 @@ window.TCDN_DATA.examSets.push(
   {
     id: "ueh-lms-quiz",
     title: "Đề LMS UEH — Trắc nghiệm Chương 1–5",
-    subtitle: "38 câu trắc nghiệm LMS UEH (Chương 1–5, quy đổi chuẩn 4 lựa chọn & giải thích chi tiết)",
+    subtitle: "38 câu trắc nghiệm LMS UEH (Chương 1–5, kèm giải thích chi tiết)",
     category: "real",
     badge: "Đề thật UEH",
     durationMinutes: 65,
-    sourceNote: "Nguồn: TCDN_Goodluck.pdf (UEH LMS Quiz 1–2)",
+    sourceNote: "Nguồn: Bộ ôn tập UEH LMS Quiz 1–2",
     questions: [
       {
         id: "lms-q1",
@@ -1499,12 +1499,12 @@ window.TCDN_DATA.examSets.push(
   },
   {
     id: "ueh-de-luom-lat",
-    title: "Đề thi thật UEH — Đề Lượm Lặt",
+    title: "Đề thi thật UEH — Đề Sưu tầm",
     subtitle: "16 câu trắc nghiệm tổng hợp cuối kỳ UEH (kèm lời giải chi tiết)",
     category: "real",
     badge: "Đề thật UEH",
     durationMinutes: 30,
-    sourceNote: "Nguồn: TCDN_Goodluck.pdf (Đề thi Lượm Lặt)",
+    sourceNote: "Nguồn: Bộ đề thi sưu tầm KTHP UEH",
     questions: [
       {
         id: "ll-q1",

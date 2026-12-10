@@ -14,7 +14,7 @@ window.TCDN_DATA.chapters.push(
       "Chương 26 giải thích cách tiền mặt vận động qua Vốn luân chuyển ròng (NWC), phân biệt Nguồn tiền và Sử dụng tiền, đo lường Chu kỳ kinh doanh và Chu kỳ tiền mặt, cân bằng chính sách tài chính ngắn hạn Linh hoạt vs. Thắt chặt, lập Dự toán tiền mặt và tính lãi suất thực tế của các khoản vay ngắn hạn.",
     sections: [
       {
-        heading: "1. Truy vết Tiền mặt & Vốn luân chuyển ròng (NWC)",
+        heading: "10.1 Truy vết Tiền mặt & Vốn luân chuyển ròng (NWC)",
         intuition:
           "Bảng cân đối kế toán luôn phải cân bằng. Vì Vốn luân chuyển ròng (NWC) bằng Tài sản ngắn hạn trừ Nợ ngắn hạn, việc tách riêng Tiền mặt khỏi các tài sản và nợ khác giúp ta thấy chính xác hoạt động kinh doanh nào tạo ra tiền và hoạt động nào hút tiền.",
         formulas: [
@@ -51,7 +51,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "2. Bảng tra Nguồn tiền vs. Sử dụng tiền (Câu hỏi tủ UEH)",
+        heading: "10.2 Bảng tra Nguồn tiền vs. Sử dụng tiền (Câu hỏi tủ UEH)",
         intuition:
           "Doanh nghiệp nhận được tiền (Nguồn tiền) khi đi vay/huy động thêm vốn (Nợ hoặc Vốn chủ tăng) hoặc khi bán/thu hồi tài sản (Tài sản phi tiền mặt giảm). Ngược lại, doanh nghiệp chi tiền (Sử dụng tiền) khi trả nợ/chia cổ tức (Nợ hoặc Vốn chủ giảm) hoặc khi mua thêm tài sản (Tài sản phi tiền mặt tăng).",
         table: {
@@ -101,7 +101,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "3. Chu kỳ kinh doanh & Chu kỳ tiền mặt",
+        heading: "10.3 Chu kỳ kinh doanh & Chu kỳ tiền mặt",
         intuition:
           "Chu kỳ kinh doanh (Operating Cycle) đo tổng số ngày từ lúc nhập hàng tồn kho đến khi thu được tiền từ khách hàng. Vì nhà cung cấp thường cho phép mua chịu, Chu kỳ tiền mặt (Cash Cycle) trừ đi thời gian được trả chậm (Kỳ trả tiền bình quân)—cho biết chính xác số ngày tiền của chính doanh nghiệp bị kẹt lại và cần tài trợ.",
         bullets: [
@@ -139,7 +139,7 @@ window.TCDN_DATA.chapters.push(
               "Dùng để xác định số ngày hoạt động mà doanh nghiệp cần đi vay/tự tài trợ vốn lưu động. Bẫy thường gặp: dùng Doanh thu (Sales) để tính Vòng quay HTK và A/P là sai—cả Inventory Turnover và Payables Turnover chuẩn Ross đều dùng Giá vốn hàng bán (COGS) ở tử số!"
           },
           {
-            label: "Thay đổi Chu kỳ tiền mặt (Delta Cash Cycle)",
+            label: String.raw`Thay đổi Chu kỳ tiền mặt ($\Delta\text{Cash Cycle}$)`,
             latex: String.raw`\Delta\text{Cash Cycle} = \Delta\text{DIO} + \Delta\text{DSO} - \Delta\text{DPO}`,
             note: "Tăng DIO hoặc DSO kéo dài chu kỳ tiền mặt; tăng DPO (trả chậm hơn) rút ngắn chu kỳ tiền mặt.",
             variables: [
@@ -150,12 +150,12 @@ window.TCDN_DATA.chapters.push(
             meaning:
               "Công thức vi phân giúp đánh giá nhanh tác động của một thay đổi chính sách vận hành (như siết tồn kho, nới lỏng tín dụng bán hàng, hoặc thương lượng trả chậm nhà cung cấp) lên chu kỳ tiền mặt mà không cần tính lại toàn bộ từ đầu. Dấu trừ trước ΔDPO nhắc rằng việc trả chậm thêm 1 ngày sẽ giúp rút ngắn Chu kỳ tiền mặt đi 1 ngày.",
             whenToUse:
-              "Rất hay gặp trong các câu hỏi trắc nghiệm UEH dạng: 'Nếu doanh nghiệp giảm kỳ thu tiền 5 ngày và tăng kỳ trả tiền 3 ngày thì chu kỳ tiền mặt thay đổi bao nhiêu?' (Đáp án: -5 - (+3) = giảm 8 ngày)."
+              "Rất hay gặp trong các câu hỏi trắc nghiệm UEH dạng: 'Nếu doanh nghiệp giảm kỳ thu tiền 5 ngày và tăng kỳ trả tiền 3 ngày thì chu kỳ tiền mặt thay đổi bao nhiêu?' (Đáp án: −5 − (+3) = giảm 8 ngày)."
           }
         ]
       },
       {
-        heading: "4. Chính sách tài chính ngắn hạn Linh hoạt vs. Thắt chặt",
+        heading: "10.4 Chính sách tài chính ngắn hạn Linh hoạt vs. Thắt chặt",
         intuition:
           "Giữ nhiều tài sản ngắn hạn mang lại cảm giác an toàn nhưng gây đọng vốn; vận hành quá tinh gọn giúp tiết kiệm vốn nhưng dễ đứt hàng hoặc thiếu tiền. Chính sách tối ưu cân bằng giữa Chi phí nắm giữ (Carrying Costs: chi phí cơ hội của tiền nhàn rỗi, lưu kho, lỗi thời—tăng theo Tài sản ngắn hạn) và Chi phí thiếu hụt (Shortage Costs: hụt hàng, mất doanh thu, vay khẩn cấp—giảm khi Tài sản ngắn hạn tăng).",
         table: {
@@ -168,7 +168,7 @@ window.TCDN_DATA.chapters.push(
         }
       },
       {
-        heading: "5. Dự toán tiền mặt (Cash Budgeting)",
+        heading: "10.5 Dự toán tiền mặt (Cash Budgeting)",
         intuition:
           "Lợi nhuận kế toán không trả được hóa đơn—chỉ có tiền mặt thực thu mới trả được. Dự toán tiền mặt theo dõi thời điểm doanh thu bán chịu thực sự chuyển thành tiền thu vào và thời điểm các khoản chi rời khỏi tài khoản, qua đó xác định nhu cầu vay ngắn hạn hoặc lượng tiền thặng dư để đầu tư.",
         bullets: [
@@ -178,7 +178,7 @@ window.TCDN_DATA.chapters.push(
         ],
         formulas: [
           {
-            label: "Mẹo tính nhanh Thu tiền hàng tháng theo Kỳ thu tiền bình quân d (năm 360 ngày)",
+            label: String.raw`Mẹo tính nhanh Thu tiền hàng tháng theo Kỳ thu tiền bình quân $d$ (năm 360 ngày)`,
             latex: String.raw`\text{Thu tiền tháng } t = \left(1 - \frac{d}{30}\right)S_t + \frac{d}{30}S_{t-1}`,
             note: "Ví dụ kỳ thu tiền d = 15 ngày thì d/30 = 50%: thu 50% doanh thu tháng t và 50% doanh thu tháng t - 1.",
             variables: [
@@ -188,14 +188,14 @@ window.TCDN_DATA.chapters.push(
               { symbol: String.raw`S_{t-1}`, meaning: "Doanh thu bán hàng của tháng liền trước t - 1." }
             ],
             meaning:
-              "Nếu khách hàng thanh toán đều đặn mỗi ngày và kỳ thu tiền bình quân là d ngày (với d ≤ 30), thì phần doanh thu phát sinh trong (30 - d) ngày đầu tháng t sẽ kịp thu tiền ngay trong tháng t (chiếm tỷ trọng 1 - d/30), còn phần doanh thu của d ngày cuối tháng t - 1 sẽ trễ sang tháng t mới thu được (chiếm tỷ trọng d/30 của S_{t-1}). Công thức này biến dữ kiện 'Kỳ thu tiền d ngày' thành tỷ lệ thu tiền ngay và thu trễ 1 tháng cực kỳ gọn gàng.",
+              String.raw`Nếu khách hàng thanh toán đều đặn mỗi ngày và kỳ thu tiền bình quân là $d$ ngày (với $d \le 30$), thì phần doanh thu phát sinh trong $(30 - d)$ ngày đầu tháng $t$ sẽ kịp thu tiền ngay trong tháng $t$ (chiếm tỷ trọng $1 - d/30$), còn phần doanh thu của $d$ ngày cuối tháng $t - 1$ sẽ trễ sang tháng $t$ mới thu được (chiếm tỷ trọng $d/30$ của $S_{t-1}$). Công thức này biến dữ kiện 'Kỳ thu tiền $d$ ngày' thành tỷ lệ thu tiền ngay và thu trễ 1 tháng cực kỳ gọn gàng.`,
             whenToUse:
               "Thường xuất hiện trong đề thi KTHP UEH (như Đề 1–2 và ngân hàng 240 câu) khi đề cho doanh thu các tháng và cho biết kỳ thu tiền bình quân là 15 ngày hoặc 10 ngày (d ≤ 30) trên cơ sở năm 360 ngày."
           }
         ]
       },
       {
-        heading: "6. Tài trợ ngắn hạn (Short-Term Borrowing)",
+        heading: "10.6 Tài trợ ngắn hạn (Short-Term Borrowing)",
         intuition:
           "Khi vay ngắn hạn ngân hàng, lãi suất danh nghĩa trên hợp đồng thường thấp hơn chi phí thực tế doanh nghiệp phải chịu nếu có phí cam kết (trên phần hạn mức chưa rút) hoặc yêu cầu số dư bù trừ (bắt buộc giữ lại một phần tiền vay không hưởng lãi tại ngân hàng).",
         bullets: [
@@ -288,9 +288,9 @@ window.TCDN_DATA.chapters.push(
         whenToUse: "Dùng để tính nhu cầu ngày vốn lưu động hoặc đánh giá hiệu quả quản trị vốn ngắn hạn."
       },
       {
-        name: "Thu tiền tháng theo Kỳ thu tiền bình quân d (360 ngày)",
+        name: String.raw`Thu tiền tháng theo Kỳ thu tiền bình quân $d$ (360 ngày)`,
         latex: String.raw`\text{Thu tiền tháng } t = \left(1 - \frac{d}{30}\right)S_t + \frac{d}{30}S_{t-1}`,
-        tip: "Áp dụng nhanh khi d <= 30 ngày trong quy ước tháng 30 ngày / năm 360 ngày.",
+        tip: String.raw`Áp dụng nhanh khi $d \le 30$ ngày trong quy ước tháng 30 ngày / năm 360 ngày.`,
         variables: [
           { symbol: String.raw`d`, meaning: "Kỳ thu tiền bình quân (ngày)." },
           { symbol: String.raw`S_t, S_{t-1}`, meaning: "Doanh thu tháng hiện tại và tháng liền trước." }
@@ -301,7 +301,7 @@ window.TCDN_DATA.chapters.push(
       {
         name: "Lãi suất hiệu dụng với Số dư bù trừ",
         latex: String.raw`\text{Effective Rate} = \frac{r}{1 - cb}`,
-        tip: "Chỉ dùng r/(1 - cb) cho 1 kỳ; nếu vay theo quý/tháng phải tính EAR = (1 + r_kỳ)^m - 1.",
+        tip: String.raw`Chỉ dùng $\frac{r}{1 - cb}$ cho 1 kỳ; nếu vay theo quý/tháng phải tính $\text{EAR} = (1 + r_{\text{kỳ}})^m - 1$.`,
         variables: [
           { symbol: String.raw`r`, meaning: "Lãi suất danh nghĩa theo kỳ." },
           { symbol: String.raw`cb`, meaning: "Tỷ lệ số dư bù trừ không hưởng lãi." }
@@ -324,7 +324,7 @@ window.TCDN_DATA.chapters.push(
       "Chương 27 trình bày bốn động cơ nắm giữ tiền mặt, quản trị tiền nổi (Float), phân tích NPV của hệ thống hộp thư khóa (Lockbox), hai mô hình xác định số dư tiền mặt mục tiêu kinh điển (Baumol và Miller–Orr), cùng các công cụ thị trường tiền tệ để đầu tư tiền nhàn rỗi.",
     sections: [
       {
-        heading: "1. Động cơ nắm giữ tiền mặt (Motives for Holding Cash)",
+        heading: "11.1 Động cơ nắm giữ tiền mặt (Motives for Holding Cash)",
         intuition:
           "Tiền mặt không sinh lời trực tiếp, nhưng doanh nghiệp vẫn phải giữ tiền để thanh toán trơn tru, phòng ngừa biến cố, chớp thời cơ và đáp ứng điều kiện ngân hàng. Cần phân biệt: Quản trị tiền mặt (Cash management) tối ưu hóa tỷ trọng giữa tiền mặt 0% lãi và tín phiếu kho bạc, còn Quản trị thanh khoản (Liquidity management) tối ưu hóa tổng lượng tiền mặt + chứng khoán khả nhượng.",
         bullets: [
@@ -335,7 +335,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "2. Quản trị tiền nổi (Float Management)",
+        heading: "11.2 Quản trị tiền nổi (Float Management)",
         intuition:
           "Tiền nổi (Float) là độ trễ thời gian giữa lúc doanh nghiệp ghi nhận séc thu/chi trên sổ sách kế toán và lúc ngân hàng thực sự bù trừ tiền. Mục tiêu quản trị là tối đa hóa tiền nổi chi dương (chi chậm ra) và tối thiểu hóa tiền nổi thu âm (thu nhanh vào).",
         bullets: [
@@ -363,7 +363,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "3. Quản trị thu tiền (Lockbox NPV) & Quản trị chi tiền",
+        heading: "11.3 Quản trị thu tiền (Lockbox NPV) & Quản trị chi tiền",
         intuition:
           "Khi hệ thống Hộp thư khóa (Lockbox) giúp rút ngắn thời gian thu tiền thêm d ngày, doanh nghiệp lập tức giải phóng vĩnh viễn một khoản tiền mặt một lần ngay hôm nay (Thu tiền mỗi ngày nhân d ngày). Ta so sánh khoản tiền giải phóng ngay đó với Hiện giá (PV) của chi phí vận hành hộp thư khóa vĩnh viễn hàng năm.",
         formulas: [
@@ -377,7 +377,7 @@ window.TCDN_DATA.chapters.push(
               { symbol: String.raw`\text{Days Saved}`, meaning: "Số ngày rút ngắn được trong khâu thu tiền (giảm Collection Float)." }
             ],
             meaning:
-              "Nếu mỗi ngày thu 500.000 USD và bạn tăng tốc quy trình thu sớm hơn 2 ngày vĩnh viễn, lượng tiền bị kẹt trên đường giảm đi đúng bằng doanh thu thu của 2 ngày là 1.000.000 USD. Đây không phải lợi ích lặp lại mỗi năm mà là một cục tiền giải phóng MỘT LẦN duy nhất tại t = 0 và nằm lại vĩnh viễn trong quỹ công ty.",
+              "Nếu mỗi ngày thu 500.000 USD và bạn tăng tốc quy trình thu sớm hơn 2 ngày vĩnh viễn, lượng tiền bị kẹt trên đường giảm đi đúng bằng lượng tiền thu trong 2 ngày là 1.000.000 USD. Đây không phải lợi ích lặp lại mỗi năm mà là một khoản tiền giải phóng MỘT LẦN duy nhất tại t = 0 và nằm lại vĩnh viễn trong quỹ công ty.",
             whenToUse:
               "Là bước 1 bắt buộc trước khi tính NPV Lockbox hoặc tính thu nhập lãi hàng năm kiếm được từ việc giảm tiền nổi thu."
           },
@@ -401,14 +401,14 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "4. Mô hình Số dư tiền mặt mục tiêu: Baumol & Miller–Orr",
+        heading: "11.4 Mô hình Số dư tiền mặt mục tiêu: Baumol & Miller–Orr",
         intuition:
           "Cả hai mô hình đều giải bài toán đánh đổi giữa Chi phí cơ hội (giữ nhiều tiền thì mất lãi suất R) và Chi phí giao dịch (bán chứng khoán nhiều lần tốn phí cố định F). Mô hình Baumol giả định tiền chi đều đặn hoàn toàn (tất định), còn mô hình Miller–Orr cho phép dòng tiền biến động ngẫu nhiên từng ngày theo phương sai ngày.",
         formulas: [
           {
             label: "Mô hình Baumol–Allais–Tobin (BAT — Chi tiêu đều đặn)",
             latex: String.raw`C^* = \sqrt{\frac{2FT}{R}}, \qquad \text{Average Cash} = \frac{C^*}{2}, \qquad \text{Total Cost} = \frac{C^*}{2}R + \frac{T}{C^*}F`,
-            note: "F = phí cố định mỗi lần bán chứng khoán; T = tổng nhu cầu tiền mặt cả năm; R = lãi suất cơ hội năm. Tại C*, Chi phí cơ hội luôn bằng Chi phí giao dịch.",
+            note: String.raw`$F$ = phí cố định mỗi lần bán chứng khoán; $T$ = tổng nhu cầu tiền mặt cả năm; $R$ = lãi suất cơ hội năm. Tại $C^*$, Chi phí cơ hội luôn bằng Chi phí giao dịch.`,
             variables: [
               { symbol: String.raw`C^*`, meaning: "Số dư tiền mặt nạp tối ưu mỗi lần bán chứng khoán (mức tiền đầu chu kỳ)." },
               { symbol: String.raw`F`, meaning: "Chi phí giao dịch cố định mỗi lần mua/bán chứng khoán ngắn hạn." },
@@ -423,20 +423,20 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Mô hình Miller–Orr (Dòng tiền biến động ngẫu nhiên)",
             latex: String.raw`Z^* = L + \left(\frac{3F\sigma^2}{4R_{\text{daily}}}\right)^{1/3}, \qquad H^* = 3Z^* - 2L, \qquad \bar{C} = \frac{4Z^* - L}{3}`,
-            note: "L = giới hạn dưới (mức sàn); sigma^2 = phương sai dòng tiền ròng NGÀY; R_daily = lãi suất NGÀY. Mục tiêu Z* luôn nằm ở vị trí 1/3 khoảng cách từ L lên H*.",
+            note: String.raw`$L$ = giới hạn dưới (mức sàn); $\sigma^2$ = phương sai dòng tiền ròng NGÀY; $R_{\text{daily}}$ = lãi suất NGÀY. Mục tiêu $Z^*$ luôn nằm ở vị trí $1/3$ khoảng cách từ $L$ lên $H^*$.`,
             variables: [
               { symbol: String.raw`Z^*`, meaning: "Số dư tiền mặt mục tiêu (Return point) mà công ty đưa tiền về mỗi khi chạm biên." },
               { symbol: String.raw`L`, meaning: "Giới hạn dưới (Lower limit) — mức tiền mặt an toàn tối thiểu do ban quản trị đặt ra." },
               { symbol: String.raw`H^*`, meaning: "Giới hạn trên (Upper limit) — mức trần kích hoạt việc mua bớt chứng khoán." },
               { symbol: String.raw`F`, meaning: "Chi phí giao dịch cố định cho mỗi lần mua hoặc bán chứng khoán." },
               { symbol: String.raw`\sigma^2`, meaning: "Phương sai (variance) của dòng tiền ròng HÀNG NGÀY." },
-              { symbol: String.raw`R_{\text{daily}}`, meaning: "Lãi suất cơ hội HÀNG NGÀY (= R_năm / 365 hoặc (1 + R_năm)^(1/365) - 1)." },
+              { symbol: String.raw`R_{\text{daily}}`, meaning: String.raw`Lãi suất cơ hội HÀNG NGÀY ($= R_{\text{năm}} / 365$ hoặc $(1 + R_{\text{năm}})^{1/365} - 1$).` },
               { symbol: String.raw`\bar{C}`, meaning: "Số dư tiền mặt bình quân kỳ vọng theo thời gian." }
             ],
             meaning:
-              "Khác với Baumol, dòng tiền thực tế lúc âm lúc dương ngẫu nhiên theo phân phối chuẩn với phương sai ngày σ². Miller–Orr thiết lập một hành lang [L, H*] để tiền dao động tự do mà không tốn phí giao dịch; chỉ khi chạm biên mới điều chỉnh về mức mục tiêu Z* (nằm ở đúng 1/3 khoảng cách từ L lên H*, nên H* - L = 3(Z* - L), suy ra H* = 3Z* - 2L). Mũ 1/3 (căn bậc ba) xuất hiện từ bài toán tối ưu bước nhảy ngẫu nhiên (random walk), và bắt buộc R_daily phải khớp đơn vị NGÀY với σ².",
+              String.raw`Khác với Baumol, dòng tiền thực tế lúc âm lúc dương ngẫu nhiên theo phân phối chuẩn với phương sai ngày $\sigma^2$. Miller–Orr thiết lập một hành lang $[L, H^*]$ để tiền dao động tự do mà không tốn phí giao dịch; chỉ khi chạm biên mới điều chỉnh về mức mục tiêu $Z^*$ (nằm ở đúng $1/3$ khoảng cách từ $L$ lên $H^*$, nên $H^* - L = 3(Z^* - L)$, suy ra $H^* = 3Z^* - 2L$). Mũ $1/3$ (căn bậc ba) xuất hiện từ bài toán tối ưu bước nhảy ngẫu nhiên (random walk), và bắt buộc $R_{\text{daily}}$ phải khớp đơn vị NGÀY với $\sigma^2$.`,
             whenToUse:
-              "Dùng khi đề bài nhắc tới 'dòng tiền biến động ngẫu nhiên', 'độ lệch chuẩn/phương sai hàng ngày', hoặc hỏi 'giới hạn trên H*', 'điểm mục tiêu Z*'. Cạm bẫy kinh điển: quên chia lãi suất năm cho 365 hoặc quên bình phương độ lệch chuẩn σ thành σ²!"
+              String.raw`Dùng khi đề bài nhắc tới 'dòng tiền biến động ngẫu nhiên', 'độ lệch chuẩn/phương sai hàng ngày', hoặc hỏi 'giới hạn trên $H^*$', 'điểm mục tiêu $Z^*$'. Cạm bẫy kinh điển: quên chia lãi suất năm cho 365 hoặc quên bình phương độ lệch chuẩn $\sigma$ thành $\sigma^2$!`
           }
         ],
         bullets: [
@@ -446,7 +446,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "5. Đầu tư tiền nhàn rỗi vào Công cụ Thị trường tiền tệ",
+        heading: "11.5 Đầu tư tiền nhàn rỗi vào Công cụ Thị trường tiền tệ",
         intuition:
           "Tiền nhàn rỗi tạm thời hoặc theo mùa vụ được gửi vào các công cụ thị trường tiền tệ (kỳ hạn dưới 1 năm) dựa trên 4 tiêu chí: Rủi ro vỡ nợ, Kỳ hạn, Tính thanh khoản/khả nhượng và Thuế.",
         table: {
@@ -456,7 +456,7 @@ window.TCDN_DATA.chapters.push(
             ["Thương phiếu (Commercial Paper)", "Doanh nghiệp lớn uy tín cao", "Giấy nhận nợ ngắn hạn không TSĐB (≤ 270 ngày), lợi suất cao hơn T-bill"],
             ["Chứng chỉ tiền gửi khả nhượng (CDs)", "Ngân hàng thương mại", "Tiền gửi có kỳ hạn mệnh giá lớn, giao dịch được trên thị trường thứ cấp"],
             ["Hợp đồng mua lại (Repos)", "Nhà tạo lập / Ngân hàng", "Khoản vay qua đêm hoặc ngắn hạn có tài sản thế chấp là trái phiếu Chính phủ"],
-            ["Chấp phiếu ngân hàng (BAs)", "Ngân hàng bảo lãnh hối phiếu", "Phổ biến trong thanh toán ngoại thương; rủi ro vỡ nợ rất thấp"]
+            ["Hối phiếu được ngân hàng chấp nhận (BAs)", "Ngân hàng bảo lãnh hối phiếu", "Phổ biến trong thanh toán ngoại thương; rủi ro vỡ nợ rất thấp"]
           ]
         }
       }
@@ -487,7 +487,7 @@ window.TCDN_DATA.chapters.push(
       {
         title: "Ví dụ 3: Xác định Số dư tiền mục tiêu theo Baumol và Miller–Orr",
         prompt:
-          "(A) Mô hình Baumol: Nhu cầu tiền cả năm T = 1.250.000 USD, phí giao dịch F = 100 USD/lần, lãi suất R = 10%/năm. (B) Mô hình Miller–Orr: Sàn tiền mặt L = 20.000 USD, phí F = 100 USD, độ lệch chuẩn dòng tiền ngày sigma = 4.000 USD, lãi suất năm = 7,3% (365 ngày).",
+          String.raw`(A) Mô hình Baumol: Nhu cầu tiền cả năm $T = 1.250.000\text{ USD}$, phí giao dịch $F = 100\text{ USD/lần}$, lãi suất $R = 10\%/\text{năm}$. (B) Mô hình Miller–Orr: Sàn tiền mặt $L = 20.000\text{ USD}$, phí $F = 100\text{ USD}$, độ lệch chuẩn dòng tiền ngày $\sigma = 4.000\text{ USD}$, lãi suất năm $= 7,3\%$ (365 ngày).`,
         steps: [
           String.raw`(A) Baumol: $C^* = \sqrt{\dfrac{2 \times 100 \times 1{,}250{,}000}{0.10}} = \sqrt{2{,}500{,}000{,}000} = \mathbf{50{,}000\text{ USD}}$.`,
           String.raw`(A) Tiền bình quân $= \dfrac{50{,}000}{2} = 25{,}000$ USD; Số lần giao dịch $= \dfrac{1{,}250{,}000}{50{,}000} = 25$ lần; Tổng chi phí $= (25{,}000 \times 0.10) + (25 \times 100) = 2{,}500 + 2{,}500 = \mathbf{5{,}000\text{ USD}}$.`,
@@ -495,7 +495,7 @@ window.TCDN_DATA.chapters.push(
           String.raw`(B) Phần chênh lệch $= \left(\dfrac{3 \times 100 \times 16{,}000{,}000}{4 \times 0.0002}\right)^{1/3} = (6{,}000{,}000{,}000{,}000)^{1/3} = 18{,}171.21$ USD.`,
           String.raw`(B) Mục tiêu $Z^* = 20{,}000 + 18{,}171.21 = \mathbf{38{,}171.21\text{ USD}}$; Giới hạn trên $H^* = 3(38{,}171.21) - 2(20{,}000) = \mathbf{74{,}513.62\text{ USD}}$; Bình quân $\bar{C} = \dfrac{4(38{,}171.21) - 20{,}000}{3} = \mathbf{44{,}228.27\text{ USD}}$.`
         ],
-        answer: "Baumol: C* = 50.000 USD (Tổng chi phí = 5.000 USD). Miller–Orr: Z* = 38.171,21 USD; H* = 74.513,62 USD; Bình quân = 44.228,27 USD."
+        answer: String.raw`Baumol: $C^* = 50.000\text{ USD}$ (Tổng chi phí $= 5.000\text{ USD}$). Miller–Orr: $Z^* = 38.171,21\text{ USD}$; $H^* = 74.513,62\text{ USD}$; Bình quân $= 44.228,27\text{ USD}$.`
       }
     ],
     examTraps: [
@@ -552,7 +552,7 @@ window.TCDN_DATA.chapters.push(
       "Chương 28 bao phủ ba cấu phần của chính sách tín dụng thương mại, cách tính EAR khi từ bỏ chiết khấu thanh toán (như 2/10, net 30), phân tích NPV khi cấp tín dụng một lần hoặc thay đổi chính sách bán chịu, mô hình 5 chữ C, chính sách thu hồi nợ, hệ thống ABC, mô hình EOQ và Điểm đặt hàng lại kèm tồn kho an toàn.",
     sections: [
       {
-        heading: "1. Ba thành phần của Chính sách tín dụng (Credit Policy)",
+        heading: "12.1 Ba thành phần của Chính sách tín dụng (Credit Policy)",
         intuition:
           "Bán chịu kích thích doanh thu nhưng làm chậm dòng tiền và phát sinh rủi ro nợ xấu. Một chính sách tín dụng hoàn chỉnh trả lời ba câu hỏi: (1) Cho nợ trong bao lâu và chiết khấu ra sao, (2) Khách hàng nào đáng tin cậy, và (3) Đòi nợ quá hạn như thế nào.",
         bullets: [
@@ -562,7 +562,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "2. Điều khoản bán hàng (2/10, net 30) & Chi phí từ bỏ chiết khấu",
+        heading: "12.2 Điều khoản bán hàng (2/10, net 30) & Chi phí từ bỏ chiết khấu",
         intuition:
           "Điều khoản \"2/10, net 30\" nghĩa là: trả trong 10 ngày đầu sẽ được giảm 2% (chỉ trả 98% hóa đơn), hoặc trả đủ 100% vào Ngày 30. Từ bỏ khoản chiết khấu này thực chất là đi vay 98% giá trị hóa đơn thêm 20 ngày (30 - 10) với mức lãi phải trả là 2% trên số gốc 98% đó.",
         table: {
@@ -596,14 +596,14 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "3. Phân tích NPV cấp tín dụng một lần & Thay đổi chính sách",
+        heading: "12.3 Phân tích NPV bán chịu một lần & Thay đổi chính sách",
         intuition:
           "Khi chuyển từ bán thu tiền ngay sang bán chịu 1 tháng (net 30), tại t = 0 doanh nghiệp mất hai khoản: (1) bị chậm thu ngay doanh thu PQ của khách hàng hiện hữu, và (2) phải bỏ thêm chi phí biến đổi v(Q' - Q) để sản xuất lượng hàng tăng thêm. Đổi lại, từ tháng 1 trở đi mãi mãi, doanh nghiệp thu thêm lãi gộp đóng góp (P - v)(Q' - Q) mỗi tháng.",
         formulas: [
           {
-            label: "Cấp tín dụng một lần (One-Shot Credit Sale)",
+            label: "Bán chịu một lần (One-Shot Credit Sale)",
             latex: String.raw`\text{NPV} = -v + \frac{(1 - \pi)P}{1 + R} > 0 \implies \text{Xác suất vỡ nợ hòa vốn } \pi^* = 1 - \frac{v(1 + R)}{P}`,
-            note: "v = chi phí biến đổi, P = giá bán, pi = xác suất vỡ nợ, R = tỷ suất chiết khấu theo kỳ tín dụng.",
+            note: String.raw`$v$ = chi phí biến đổi, $P$ = giá bán, $\pi$ = xác suất vỡ nợ, $R$ = tỷ suất chiết khấu theo kỳ tín dụng.`,
             variables: [
               { symbol: String.raw`v`, meaning: "Chi phí biến đổi (variable cost) trên 1 đơn vị sản phẩm phải bỏ ra ngay tại t = 0." },
               { symbol: String.raw`P`, meaning: "Giá bán trên 1 đơn vị sản phẩm thu được ở kỳ sau nếu khách không vỡ nợ." },
@@ -632,16 +632,16 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "4. Phân tích tín dụng (5 chữ C) & Chính sách thu hồi nợ",
+        heading: "12.4 Phân tích tín dụng (5 chữ C) & Chính sách thu hồi nợ",
         intuition:
           "Để sàng lọc khách hàng trước khi bán chịu và kiểm soát nợ xấu sau khi bán, nhà quản trị dùng khung 5 chữ C kết hợp theo dõi tuổi nợ.",
         bullets: [
           "**Mô hình 5 chữ C (5 Cs of Credit):** **Character** (Tư cách/uy tín trả nợ), **Capacity** (Năng lực dòng tiền trả nợ), **Capital** (Vốn tự có), **Collateral** (Tài sản đảm bảo), **Conditions** (Điều kiện kinh tế/ngành).",
-          "**Chính sách thu hồi nợ:** Theo dõi Kỳ thu tiền bình quân (ACP) và **Bảng phân tích tuổi nợ (Aging Schedule)** (% A/R nằm trong nhóm 0–30, 31–60, 61–90, >90 ngày). Quy trình xử lý tăng dần: thư nhắc nợ -> gọi điện -> công ty thu hồi nợ -> khởi kiện."
+          "**Chính sách thu hồi nợ:** Theo dõi Kỳ thu tiền bình quân (ACP) và **Bảng phân tích tuổi nợ (Aging Schedule)** (% A/R nằm trong nhóm 0–30, 31–60, 61–90, >90 ngày). Quy trình xử lý tăng dần: thư nhắc nợ → gọi điện → công ty thu hồi nợ → khởi kiện."
         ]
       },
       {
-        heading: "5. Quản trị Hàng tồn kho (ABC, EOQ & Điểm đặt hàng lại)",
+        heading: "12.5 Quản trị Hàng tồn kho (ABC, EOQ & Điểm đặt hàng lại)",
         intuition:
           "Tương tự mô hình tiền mặt Baumol, đặt lô hàng lớn giúp giảm chi phí đặt hàng mỗi năm nhưng làm phình chi phí lưu kho (Carrying Costs); đặt lô nhỏ thì ngược lại. Sản lượng đặt hàng tối ưu (EOQ) cân bằng đúng hai chi phí này. Điểm đặt hàng lại (Reorder Point) đảm bảo hàng mới kịp về trước khi kho chạm đáy trong thời gian chờ giao (Lead Time).",
         table: {
@@ -656,7 +656,7 @@ window.TCDN_DATA.chapters.push(
           {
             label: "Sản lượng đặt hàng tối ưu (EOQ)",
             latex: String.raw`Q^* = \sqrt{\frac{2TD}{CC}}, \qquad \text{Total Inventory Cost} = \frac{Q^*}{2}CC + \frac{D}{Q^*}T`,
-            note: "Ở đây D = nhu cầu hàng năm (đơn vị), T = chi phí cố định mỗi lần đặt hàng, CC = chi phí tồn trữ 1 đơn vị/năm. (Sách Ross ký hiệu T là nhu cầu năm và F là phí đặt hàng: sqrt(2TF/CC)—cả hai hoàn toàn tương đương.)",
+            note: String.raw`Ở đây $D$ = nhu cầu hàng năm (đơn vị), $T$ = chi phí cố định mỗi lần đặt hàng, $CC$ = chi phí tồn trữ 1 đơn vị/năm. (Sách Ross ký hiệu $T$ là nhu cầu năm và $F$ là phí đặt hàng: $\sqrt{2TF/CC}$ — cả hai hoàn toàn tương đương.)`,
             variables: [
               { symbol: String.raw`Q^*`, meaning: "Sản lượng đặt hàng tối ưu mỗi lần (Economic Order Quantity, đơn vị)." },
               { symbol: String.raw`D`, meaning: "Tổng nhu cầu sử dụng/bán ra trong cả NĂM (đơn vị)." },
@@ -699,16 +699,16 @@ window.TCDN_DATA.chapters.push(
         answer: "EAR = 44,59%/năm — chi phí tín dụng thương mại cực kỳ đắt đỏ, nên tận dụng chiết khấu nếu có thể vay ngân hàng với lãi suất thấp hơn 44,59%."
       },
       {
-        title: "Ví dụ 2: NPV Cấp tín dụng một lần & Thay đổi Chính sách tín dụng",
+        title: "Ví dụ 2: NPV Bán chịu một lần & Thay đổi Chính sách tín dụng",
         prompt:
-          "(a) Cấp tín dụng một lần: Giá bán P = 100 USD, biến phí v = 75 USD, xác suất vỡ nợ pi = 15%, lãi suất kỳ R = 2%. (b) Chuyển từ bán tiền mặt sang \"net 30\": Giá P = 50 USD, biến phí v = 30 USD, sản lượng cũ Q = 1.000 đv/tháng, sản lượng mới Q' = 1.200 đv/tháng (không vỡ nợ), lãi suất tháng R = 1%.",
+          String.raw`(a) Bán chịu một lần: Giá bán $P = 100\text{ USD}$, biến phí $v = 75\text{ USD}$, xác suất vỡ nợ $\pi = 15\%$, lãi suất kỳ $R = 2\%$. (b) Chuyển từ bán tiền mặt sang "net 30": Giá $P = 50\text{ USD}$, biến phí $v = 30\text{ USD}$, sản lượng cũ $Q = 1.000\text{ đv/tháng}$, sản lượng mới $Q' = 1.200\text{ đv/tháng}$ (không vỡ nợ), lãi suất tháng $R = 1\%$.`,
         steps: [
           String.raw`(a) $\text{NPV} = -75 + \dfrac{(1 - 0.15) \times 100}{1.02} = -75 + 83.33 = \mathbf{+8.33\text{ USD}} > 0$ (nên cấp tín dụng); $\pi^* = 1 - \dfrac{75 \times 1.02}{100} = \mathbf{23.50\%}$.`,
           String.raw`(b) Chi phí chuyển đổi tại $t=0$: $PQ + v(Q' - Q) = (50 \times 1{,}000) + 30(1{,}200 - 1{,}000) = 50{,}000 + 6{,}000 = \mathbf{56{,}000\text{ USD}}$.`,
           String.raw`(b) Dòng tiền tăng thêm hàng tháng $= (50 - 30)(1{,}200 - 1{,}000) = 20 \times 200 = \mathbf{4{,}000\text{ USD/tháng}}$.`,
           String.raw`(b) $\text{PV dòng tiền tăng thêm} = \dfrac{4{,}000}{0.01} = 400{,}000\text{ USD} \implies \text{NPV} = -56{,}000 + 400{,}000 = \mathbf{+344{,}000\text{ USD}}$.`
         ],
-        answer: "(a) NPV = +8,33 USD (hòa vốn ở pi* = 23,50%); (b) NPV = +344.000 USD > 0, nên chuyển sang chính sách net 30."
+        answer: String.raw`(a) $\text{NPV} = +8,33\text{ USD}$ (hòa vốn ở $\pi^* = 23,50\%$); (b) $\text{NPV} = +344.000\text{ USD} > 0$, nên chuyển sang chính sách net 30.`
       },
       {
         title: "Ví dụ 3: Tính EOQ, Tổng chi phí tồn kho và Điểm đặt hàng lại (ROP)",
@@ -719,7 +719,7 @@ window.TCDN_DATA.chapters.push(
           String.raw`Số đơn hàng/năm $= \dfrac{18{,}250}{1{,}350.93} = \mathbf{13.51\text{ đơn}}$; Tổng chi phí EOQ $= \left(\dfrac{1{,}350.93}{2} \times 4\right) + (13.51 \times 200) = 2{,}701.85 + 2{,}701.85 = \mathbf{5{,}403.70\text{ USD}}$.`,
           String.raw`Điểm đặt hàng lại (không có tồn kho an toàn) $= 50 \times 5 = \mathbf{250\text{ đơn vị}}$; Có tồn kho an toàn $= 250 + 100 = \mathbf{350\text{ đơn vị}}$.`
         ],
-        answer: "Q* = 1.350,93 (xấp xỉ 1.351 đơn vị); Tổng chi phí EOQ = 5.403,70 USD; ROP = 250 đv (không SS) hoặc 350 đv (có SS = 100 đv)."
+        answer: "Q* = 1.350,93 (xấp xỉ 1.351 đơn vị); Tổng chi phí EOQ = 5.403,70 USD; ROP = 250 đv (không có tồn kho an toàn) hoặc 350 đv (có tồn kho an toàn = 100 đv)."
       }
     ],
     examTraps: [

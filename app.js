@@ -1012,7 +1012,7 @@
             <h4>1. Hình thức Thi LMS (100% Trắc nghiệm)</h4>
             <p style="font-size:0.9rem;color:var(--text-muted);">
               Thường gồm <strong>25–40 câu trắc nghiệm</strong> trong <strong>60–75 phút</strong>. Nhiều câu hỏi trích/biến đổi trực tiếp từ
-              <em>Ngân hàng câu hỏi_Testbank TCDN</em> (Ross 12e) kèm thuật ngữ song ngữ Anh–Việt.
+              <em>Ngân hàng câu hỏi (Test Bank) TCDN</em> (Ross 12e) kèm thuật ngữ song ngữ Anh–Việt.
             </p>
           </div>
           <div class="briefing-box">
@@ -1023,10 +1023,10 @@
             </p>
           </div>
           <div class="briefing-box">
-            <h4>3. Top Bẫy hay ra nhất ở UEH</h4>
+            <h4>3. Những bẫy hay gặp nhất ở UEH</h4>
             <p style="font-size:0.9rem;color:var(--text-muted);">
-              Quên gross-up cổ tức ưu đãi <code>PD/(1-T)</code> trong DFL; dùng APR thay vì EAR <code>365/(net-disc)</code> cho tín dụng thương mại;
-              nhầm lãi suất năm vs. ngày trong Miller–Orr; lệch 1 kỳ trong Niên kim đều đầu kỳ &amp; Niên kim vĩnh cửu hoãn lại; quên <code>+1</code> trong bầu cử tích lũy.
+              Quên quy đổi cổ tức ưu đãi trước thuế <code>PD / (1 − T)</code> trong DFL; dùng APR thay vì EAR với số kỳ <code>365 / (Net − Disc)</code> cho tín dụng thương mại;
+              nhầm lãi suất năm với lãi suất ngày trong Miller–Orr; lệch 1 kỳ trong Niên kim đều đầu kỳ &amp; Niên kim vĩnh cửu hoãn lại; quên <code>+1</code> trong biểu quyết tích lũy (bầu dồn phiếu).
             </p>
           </div>
         </div>
@@ -1648,11 +1648,11 @@
               </div>
               <div class="form-row-2">
                 <div class="field-group"><label>Số kỳ niên kim $n$</label><input class="input" type="number" step="1" min="0" name="n" value="${inp.n}"></div>
-                <div class="field-group"><label>Vĩnh cửu: Dòng tiền đầu $C_t$</label><input class="input" type="number" step="any" name="perpC1" value="${inp.perpC1}"></div>
+                <div class="field-group"><label>Niên kim vĩnh cửu: Dòng tiền đầu tiên $C_t$</label><input class="input" type="number" step="any" name="perpC1" value="${inp.perpC1}"></div>
               </div>
               <div class="form-row-2">
-                <div class="field-group"><label>Vĩnh cửu: Lãi suất $r$ (%)</label><input class="input" type="number" step="any" name="perpR" value="${inp.perpR}"></div>
-                <div class="field-group"><label>Vĩnh cửu: Kỳ nhận đầu tiên $t$</label><input class="input" type="number" step="1" min="1" name="firstPeriod" value="${inp.firstPeriod}"></div>
+                <div class="field-group"><label>Niên kim vĩnh cửu: Lãi suất $r$ (%)</label><input class="input" type="number" step="any" name="perpR" value="${inp.perpR}"></div>
+                <div class="field-group"><label>Niên kim vĩnh cửu: Kỳ nhận đầu tiên $t$</label><input class="input" type="number" step="1" min="1" name="firstPeriod" value="${inp.firstPeriod}"></div>
               </div>
               <button type="submit" class="btn btn-primary">Tính toán lại</button>
             </form>
@@ -1667,8 +1667,8 @@
                 <div class="result-kv"><span class="result-k">FV Niên kim thường (cuối kỳ)</span><span class="result-v">${fmtNum(res.fvOrdinary, 2)}</span></div>
                 <div class="result-kv"><span class="result-k">PV Niên kim đầu kỳ (Annuity Due)</span><span class="result-v">${fmtNum(res.pvDue, 2)}</span></div>
                 <div class="result-kv"><span class="result-k">FV Niên kim đầu kỳ (Annuity Due)</span><span class="result-v">${fmtNum(res.fvDue, 2)}</span></div>
-                <div class="result-kv"><span class="result-k">Vĩnh cửu: $PV_{t-1}$ (tại $t=${res.firstPeriod - 1}$)</span><span class="result-v">${fmtNum(res.pvAtPrevPeriod, 2)}</span></div>
-                <div class="result-kv"><span class="result-k">Vĩnh cửu hoãn lại: $PV_0$ (tại $t=0$)</span><span class="result-v">${fmtNum(res.pv0, 2)}</span></div>
+                <div class="result-kv"><span class="result-k">Niên kim vĩnh cửu: $PV_{t-1}$ (tại $t=${res.firstPeriod - 1}$)</span><span class="result-v">${fmtNum(res.pvAtPrevPeriod, 2)}</span></div>
+                <div class="result-kv"><span class="result-k">Niên kim vĩnh cửu hoãn lại: $PV_0$ (tại $t=0$)</span><span class="result-v">${fmtNum(res.pv0, 2)}</span></div>
               </div>
             </div>
           </div>
@@ -2364,7 +2364,7 @@
         <div class="section-header-row">
           <div>
             <h2>Kho Đề Thi Thử KTHP UEH (${totalBankCount} câu trắc nghiệm)</h2>
-            <p style="color:var(--text-soft);margin:0;">Bao gồm Đề thi thật UEH 1–2, bộ đề 12 chương từ ngân hàng câu hỏi và 2 đề mở rộng (Trái phiếu/Cổ phiếu, Rủi ro/CAPM, WACC).</p>
+            <p style="color:var(--text-soft);margin:0;">Bao gồm các đề thi thật UEH, đề mẫu K47–K50, bộ đề luyện 12 chương và 2 đề mở rộng (Trái phiếu/Cổ phiếu, Rủi ro/CAPM, WACC).</p>
           </div>
         </div>
 
@@ -2424,7 +2424,7 @@
         <div class="section-header-row">
           <div>
             <h2>Tạo Đề Thi Ngẫu nhiên</h2>
-            <p style="color:var(--text-soft);margin:0;">Trộn ngẫu nhiên không trùng lặp từ ngân hàng câu hỏi đã kiểm chứng.</p>
+            <p style="color:var(--text-soft);margin:0;">Trộn ngẫu nhiên không trùng lặp từ toàn bộ ngân hàng câu hỏi (đã loại bỏ câu trùng giữa các đề).</p>
           </div>
         </div>
 
@@ -2445,10 +2445,10 @@
             <strong style="font-size:0.92rem;">2. Phạm vi ngân hàng câu hỏi</strong>
             <div class="pill-group">
               <button type="button" class="pill-choice ${state.randomPool === '12ch' ? 'active' : ''}" data-rand-pool="12ch">
-                Chỉ 12 Chương (${getRandomPool('12ch').length} câu)
+                Chỉ 12 Chương (${getRandomPool('12ch').length} câu không trùng)
               </button>
               <button type="button" class="pill-choice ${state.randomPool === 'all' ? 'active' : ''}" data-rand-pool="all">
-                Toàn bộ ngân hàng (${getRandomPool('all').length} câu)
+                Toàn bộ ngân hàng (${getRandomPool('all').length} câu không trùng)
               </button>
             </div>
           </div>

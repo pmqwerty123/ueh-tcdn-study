@@ -9,7 +9,7 @@ window.TCDN_DATA.examSets.push(
     category: "bonus",
     badge: "Mở rộng",
     durationMinutes: 75,
-    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN (Phần Mở rộng — đã kiểm chứng & hiệu đính)",
+    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN (Phần Mở rộng)",
     questions: [
       {
         id: "bonus6-q1",
@@ -606,7 +606,7 @@ Biến $b$ triệt tiêu hoàn toàn, nên thay đổi tỷ lệ lợi nhuận g
     category: "bonus",
     badge: "Mở rộng",
     durationMinutes: 75,
-    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN (Phần Mở rộng — đã kiểm chứng & hiệu đính)",
+    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN (Phần Mở rộng)",
     questions: [
       {
         id: "bonus7-q1",

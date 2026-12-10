@@ -709,7 +709,7 @@ window.TCDN_DATA.chapters.push(
               "Dùng cho cổ phiếu ưu đãi vĩnh viễn (g = 0), mô hình tăng trưởng cổ tức Gordon, hoặc dòng tiền đều vô hạn. Cẩn thận: nếu dòng tiền đầu tiên xuất hiện tại t = k, công thức đặt bạn tại t = k − 1 nên phải chiết khấu thêm (k − 1) kỳ về t = 0!"
           },
           {
-            label: "Hiện giá & Tương lai giá Dòng tiền Đều cuối kỳ (Ordinary Annuity)",
+            label: "Hiện giá & Giá trị tương lai Dòng tiền Đều cuối kỳ (Ordinary Annuity)",
             latex: String.raw`\text{PV}_0 = C\left[\frac{1 - (1+r)^{-t}}{r}\right], \qquad \text{FV}_t = C\left[\frac{(1+r)^t - 1}{r}\right]`,
             note: "Áp dụng cho chuỗi t dòng tiền bằng nhau C xuất hiện ở cuối mỗi kỳ (t = 1, 2, ..., T).",
             variables: [
@@ -727,7 +727,7 @@ window.TCDN_DATA.chapters.push(
             latex: String.raw`\text{PV}_{\text{due}} = \text{PV}_{\text{ord}} \times (1+r), \qquad \text{FV}_{\text{due}} = \text{FV}_{\text{ord}} \times (1+r)`,
             note: "Mọi khoản tiền đến sớm hơn 1 kỳ nên giá trị hiện tại và tương lai đều cao hơn đúng hệ số (1 + r).",
             variables: [
-              { symbol: String.raw`\text{PV}_{\text{ord}}, \text{FV}_{\text{ord}}`, meaning: "Hiện giá và Tương lai giá của dòng tiền đều cuối kỳ tương ứng có cùng C, r, t" },
+              { symbol: String.raw`\text{PV}_{\text{ord}}, \text{FV}_{\text{ord}}`, meaning: "Hiện giá và Giá trị tương lai của dòng tiền đều cuối kỳ tương ứng có cùng C, r, t" },
               { symbol: String.raw`r`, meaning: "Lãi suất mỗi kỳ" }
             ],
             meaning:
@@ -753,7 +753,7 @@ window.TCDN_DATA.chapters.push(
         ]
       },
       {
-        heading: "4.3 Lịch Trả nợ Vay (Loan Amortization)",
+        heading: "4.3 Lịch trả nợ vay (Loan Amortization)",
         intuition:
           "Khoản vay trả góp cố định (như vay mua nhà) thực chất là một dòng tiền đều cuối kỳ: Số tiền vay ban đầu = PV của chuỗi tiền trả góp. Mỗi kỳ, lãi tính trên dư nợ đầu kỳ, phần tiền còn lại dùng để giảm nợ gốc.",
         formulas: [
@@ -790,7 +790,7 @@ window.TCDN_DATA.chapters.push(
           "(a) 12.6825% & 12.7497%; (b) Growing Annuity = 3,395.86 USD; Ordinary = 3,169.87 USD vs. Due = 3,486.85 USD; (c) PV0 = 7,084.25 USD."
       },
       {
-        title: "Ví dụ 4.2: Lập Lịch Trả nợ Vay 3 năm",
+        title: "Ví dụ 4.2: Lập lịch trả nợ vay 3 năm",
         prompt:
           "Vay 10,000 USD với lãi suất r = 10%/năm, trả góp đều vào cuối mỗi năm trong 3 năm.",
         steps: [

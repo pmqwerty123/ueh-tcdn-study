@@ -9,7 +9,7 @@ window.TCDN_DATA.examSets.push(
     category: "core",
     badge: "12 Chương",
     durationMinutes: 75,
-    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH (đã kiểm chứng toán học)",
+    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH",
     questions: [
       {
         id: "bank3-q1",
@@ -938,7 +938,7 @@ window.TCDN_DATA.examSets.push(
     category: "core",
     badge: "12 Chương",
     durationMinutes: 75,
-    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH (đã kiểm chứng toán học)",
+    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH",
     questions: [
       {
         id: "bank4-q1",
@@ -1056,7 +1056,7 @@ window.TCDN_DATA.examSets.push(
           D: "Hệ số nợ trên tổng vốn kinh doanh của doanh nghiệp."
         },
         answer: "C",
-        explanation: String.raw`Độ bẩy tài chính $\text{DFL} = \frac{\%\Delta\text{EPS}}{\%\Delta\text{EBIT}}$ đo lường mức độ phóng đại phần trăm thay đổi của $\text{EPS}$ khi $\text{EBIT}$ thay đổi 1%.`,
+        explanation: String.raw`Độ lớn đòn bẩy tài chính $\text{DFL} = \frac{\%\Delta\text{EPS}}{\%\Delta\text{EBIT}}$ đo lường mức độ phóng đại phần trăm thay đổi của $\text{EPS}$ khi $\text{EBIT}$ thay đổi 1%.`,
         sourceCorrection: null
       },
       {
@@ -1141,7 +1141,7 @@ window.TCDN_DATA.examSets.push(
           D: "Tất cả đều sai"
         },
         answer: "C",
-        explanation: String.raw`Độ bẩy hoạt động ($\text{DOL}$) đo lường mức độ nhạy cảm của $\text{EBIT}$ trước sự thay đổi của doanh thu/sản lượng, phản ánh trực tiếp tác động của định phí hoạt động ($FC$) lên kết quả kinh doanh.`,
+        explanation: String.raw`Độ lớn đòn bẩy hoạt động ($\text{DOL}$) đo lường mức độ nhạy cảm của $\text{EBIT}$ trước sự thay đổi của doanh thu/sản lượng, phản ánh trực tiếp tác động của định phí hoạt động ($FC$) lên kết quả kinh doanh.`,
         sourceCorrection: null
       },
       {
@@ -1308,7 +1308,7 @@ window.TCDN_DATA.examSets.push(
           A: "Lợi nhuận hoạt động bằng tổng chi phí hoạt động của doanh nghiệp",
           B: "Lợi nhuận hoạt động bằng 0",
           C: "Chi phí cố định bằng 0",
-          D: "Độ bẩy hoạt động bằng 1"
+          D: "Độ lớn đòn bẩy hoạt động bằng 1"
         },
         answer: "B",
         explanation: String.raw`Điểm hòa vốn hoạt động (operating breakeven point) là mức sản lượng/doanh thu mà tại đó tổng doanh thu vừa đủ bù đắp tổng chi phí hoạt động ($S = VC + FC$), tức lợi nhuận hoạt động $\text{EBIT} = 0$.`,
@@ -1354,7 +1354,7 @@ window.TCDN_DATA.examSets.push(
         chapterId: "gitman-ch13",
         chapterLabel: "Gitman — Chương 13",
         type: "Lý thuyết",
-        question: "Trường hợp nào sau đây, phương án sử dụng nguồn tài trợ từ cổ phần ưu tiên sẽ có độ bẩy tài chính thấp hơn độ bẩy tài chính của phương án vay nợ.",
+        question: "Trường hợp nào sau đây, phương án sử dụng nguồn tài trợ từ cổ phần ưu tiên sẽ có độ lớn đòn bẩy tài chính thấp hơn độ lớn đòn bẩy tài chính của phương án vay nợ.",
         options: {
           A: "Số tiền chi cổ tức cho cổ đông ưu tiên lớn hơn chi phí trả lãi đã trừ thuế TNDN",
           B: "Số tiền chi cổ tức cho cổ đông ưu tiên nhỏ hơn chi phí trả lãi đã trừ thuế TNDN",
@@ -1430,7 +1430,7 @@ window.TCDN_DATA.examSets.push(
           D: "7.350 đồng"
         },
         answer: "C",
-        explanation: String.raw`Độ bẩy tổng hợp $\text{DTL} = \text{DOL} \times \text{DFL} = 3 \times 2,5 = 7,5$. Khi sản lượng tiêu thụ tăng $10\%$, $\text{EPS}$ tăng $\%\Delta\text{EPS} = 7,5 \times 10\% = +75\%$, nên $\text{EPS}_{\text{mới}} = 5.000 \times (1 + 0,75) = 8.750\text{ đồng/CP}$.`,
+        explanation: String.raw`Độ lớn đòn bẩy tổng hợp $\text{DTL} = \text{DOL} \times \text{DFL} = 3 \times 2,5 = 7,5$. Khi sản lượng tiêu thụ tăng $10\%$, $\text{EPS}$ tăng $\%\Delta\text{EPS} = 7,5 \times 10\% = +75\%$, nên $\text{EPS}_{\text{mới}} = 5.000 \times (1 + 0,75) = 8.750\text{ đồng/CP}$.`,
         sourceCorrection: null
       },
       {
@@ -1439,7 +1439,7 @@ window.TCDN_DATA.examSets.push(
         chapterId: "gitman-ch13",
         chapterLabel: "Gitman — Chương 13",
         type: "Tính toán",
-        question: "Số liệu trong kỳ của doanh nghiệp: doanh thu thuần: 4 tỷ đồng. Vốn kinh doanh 2,5 tỷ đồng, trong đó vốn vay 1 tỷ đồng, chi phí nợ trước thuế 10%/năm. Định phí 2 tỷ đồng. Biến phí bằng 30% doanh thu thuần. Tính độ bẩy hoạt động ở mức doanh thu hiện tại.",
+        question: "Số liệu trong kỳ của doanh nghiệp: doanh thu thuần: 4 tỷ đồng. Vốn kinh doanh 2,5 tỷ đồng, trong đó vốn vay 1 tỷ đồng, chi phí nợ trước thuế 10%/năm. Định phí 2 tỷ đồng. Biến phí bằng 30% doanh thu thuần. Tính độ lớn đòn bẩy hoạt động ở mức doanh thu hiện tại.",
         options: {
           A: "2,25",
           B: "1",
@@ -1447,7 +1447,7 @@ window.TCDN_DATA.examSets.push(
           D: "6,5"
         },
         answer: "C",
-        explanation: String.raw`Biến phí $VC = 30\% \times 4 = 1,2\text{ tỷ đồng}$, suy ra số dư đảm phí $S - VC = 4 - 1,2 = 2,8\text{ tỷ đồng}$. Với định phí $FC = 2\text{ tỷ đồng}$, ta có $\text{EBIT} = 2,8 - 2 = 0,8\text{ tỷ đồng}$. Độ bẩy hoạt động là $\text{DOL} = \frac{S - VC}{\text{EBIT}} = \frac{2,8}{0,8} = 3,5$.`,
+        explanation: String.raw`Biến phí $VC = 30\% \times 4 = 1,2\text{ tỷ đồng}$, suy ra số dư đảm phí $S - VC = 4 - 1,2 = 2,8\text{ tỷ đồng}$. Với định phí $FC = 2\text{ tỷ đồng}$, ta có $\text{EBIT} = 2,8 - 2 = 0,8\text{ tỷ đồng}$. Độ lớn đòn bẩy hoạt động là $\text{DOL} = \frac{S - VC}{\text{EBIT}} = \frac{2,8}{0,8} = 3,5$.`,
         sourceCorrection: null
       },
       {
@@ -1782,7 +1782,7 @@ window.TCDN_DATA.examSets.push(
     category: "core",
     badge: "12 Chương",
     durationMinutes: 65,
-    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH (đã kiểm chứng toán học)",
+    sourceNote: "Nguồn: Ngân hàng 240 câu TCDN UEH",
     questions: [
       {
         id: "bank5-q1",
@@ -1994,7 +1994,7 @@ window.TCDN_DATA.examSets.push(
         chapterId: "gitman-ch13",
         chapterLabel: "Gitman — Chương 13",
         type: "Tính toán",
-        question: "Công ty A hiện có độ bẩy hoạt động (DOL) bằng 2,5. Điều gì sẽ xảy ra đối với lợi nhuận của công ty, nếu doanh thu bán hàng của công ty giảm 20%?",
+        question: "Công ty A hiện có độ lớn đòn bẩy hoạt động (DOL) bằng 2,5. Điều gì sẽ xảy ra đối với lợi nhuận của công ty, nếu doanh thu bán hàng của công ty giảm 20%?",
         options: {
           A: "EBIT giảm 20%",
           B: "EBIT giảm 50%",

@@ -5,11 +5,11 @@ window.TCDN_DATA.examSets.push(
 {
   "id": "ueh-k47",
   "title": "Đề mẫu KTHP UEH — K47",
-  "subtitle": "25 câu trắc nghiệm KTHP UEH khóa K47 (đầy đủ đáp án & bảng số liệu)",
+  "subtitle": "25 câu trắc nghiệm đề mẫu KTHP UEH khóa K47 (đầy đủ đáp án & bảng số liệu)",
   "category": "real",
   "badge": "Đề thật UEH",
   "durationMinutes": 45,
-  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K47 (thithu-ueh)",
+  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K47",
   "questions": [
     {
       "id": "k47-q1",
@@ -490,11 +490,11 @@ window.TCDN_DATA.examSets.push(
 {
   "id": "ueh-k48",
   "title": "Đề mẫu KTHP UEH — K48",
-  "subtitle": "25 câu trắc nghiệm KTHP UEH khóa K48 (đã rà soát & đính chính đầy đủ 25/25 câu)",
+  "subtitle": "25 câu trắc nghiệm đề mẫu KTHP UEH khóa K48 (đầy đủ đáp án & lời giải chi tiết)",
   "category": "real",
   "badge": "Đề thật UEH",
   "durationMinutes": 45,
-  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K48 (thithu-ueh)",
+  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K48",
   "questions": [
     {
       "id": "k48-q1",
@@ -1004,11 +1004,11 @@ window.TCDN_DATA.examSets.push(
 {
   "id": "ueh-k49",
   "title": "Đề mẫu KTHP UEH — K49",
-  "subtitle": "20 câu trắc nghiệm KTHP UEH khóa K49 (đã khôi phục lỗi font & phương án)",
+  "subtitle": "20 câu trắc nghiệm đề mẫu KTHP UEH khóa K49 (đầy đủ đáp án & lời giải chi tiết)",
   "category": "real",
   "badge": "Đề thật UEH",
   "durationMinutes": 40,
-  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K49 (thithu-ueh — tệp gốc 20 câu)",
+  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K49",
   "questions": [
     {
       "id": "k49-q1",
@@ -1403,11 +1403,11 @@ window.TCDN_DATA.examSets.push(
 {
   "id": "ueh-k50",
   "title": "Đề mẫu KTHP UEH — K50",
-  "subtitle": "22 câu trắc nghiệm KTHP UEH khóa K50 (đã rà soát & đính chính đầy đủ 22/22 câu)",
+  "subtitle": "22 câu trắc nghiệm đề mẫu KTHP UEH khóa K50 (đầy đủ đáp án & lời giải chi tiết)",
   "category": "real",
   "badge": "Đề thật UEH",
   "durationMinutes": 45,
-  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K50 (thithu-ueh — tệp gốc thiếu câu 16, 17, 24)",
+  "sourceNote": "Nguồn: Bộ đề mẫu KTHP UEH K50",
   "questions": [
     {
       "id": "k50-q1",

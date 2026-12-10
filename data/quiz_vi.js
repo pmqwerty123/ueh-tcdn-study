@@ -153,7 +153,7 @@ window.TCDN_DATA.mcqs.push(
       A: "Với một APR dương cho trước, tăng tần suất ghép lãi m sẽ làm giảm EAR vì lãi suất mỗi kỳ APR/m nhỏ hơn.",
       B: String.raw`Công thức dòng tiền vĩnh cửu tăng trưởng $\frac{C_1}{r - g}$ vẫn hợp lệ khi $g \ge r$ miễn là $C_1 > 0$.`,
       C: String.raw`Mọi công thức hiện giá chuẩn của dòng tiền vĩnh cửu và dòng tiền đều cuối kỳ đều định giá chuỗi dòng tiền tại thời điểm trước dòng tiền đầu tiên đúng 1 kỳ; với $\text{APR} > 0$ và $m > 1$, ta luôn có $\text{EAR} > \text{APR}$, đạt mức tối đa khi ghép lãi liên tục ($e^{\text{APR}} - 1$).`,
-      D: "Dòng tiền đều đầu kỳ (Annuity due) có hiện giá và tương lai giá thấp hơn dòng tiền đều cuối kỳ (Ordinary annuity) tương đương vì tiền phát sinh sớm hơn."
+      D: "Dòng tiền đều đầu kỳ (Annuity due) có hiện giá và giá trị tương lai thấp hơn dòng tiền đều cuối kỳ (Ordinary annuity) tương đương vì tiền phát sinh sớm hơn."
     },
     answer: "C",
     explanation: String.raw`Quy tắc vàng của DCF: công thức chuẩn luôn trả về giá trị tại thời điểm $t - 1$ trước dòng tiền đầu tiên ở $t$. Ghép lãi càng dày ($m$ tăng) thì $\text{EAR}$ càng cao, đạt trần tại ghép lãi liên tục $e^{\text{APR}} - 1$. Dòng tiền đầu kỳ nhận sớm hơn 1 kỳ nên có PV và FV lớn hơn đúng hệ số $(1+r)$.`
@@ -257,10 +257,10 @@ window.TCDN_DATA.mcqs.push(
     type: "Tính toán",
     question: "Xét hai dự án loại trừ lẫn nhau: Dự án A có dòng tiền $[-1.000, +900, +400]$ ($\\text{IRR}_A = 22,62\\%$) và Dự án B có dòng tiền $[-1.500, +400, +1.600]$ ($\\text{IRR}_B = 17,47\\%$). Tỷ suất giao nhau (Crossover Rate) giữa A và B là bao nhiêu, và nên chọn dự án nào nếu chi phí vốn là 10%?",
     options: {
-      A: "Tỷ suất giao nhau = 14,50%; chọn Dự án A vì IRR_A > IRR_B.",
+      A: String.raw`Tỷ suất giao nhau = 14,50%; chọn Dự án A vì $\text{IRR}_A > \text{IRR}_B$.`,
       B: String.raw`Tỷ suất giao nhau = 12,79%; chọn Dự án B vì tại $10\%$ ($< 12,79\%$), $\text{NPV}_B = 185,95\text{ USD} > \text{NPV}_A = 148,76\text{ USD}$.`,
       C: "Tỷ suất giao nhau = 12,79%; chọn Dự án A vì 10% thấp hơn tỷ suất giao nhau.",
-      D: "Tỷ suất giao nhau = 20,05%; chọn Dự án B vì NPV_B > 0."
+      D: String.raw`Tỷ suất giao nhau = 20,05%; chọn Dự án B vì $\text{NPV}_B > 0$.`
     },
     answer: "B",
     explanation: String.raw`Dòng tiền tăng thêm $\text{CF}_{B-A} = [-500, -500, +1.200]$. Giải $-500 - \frac{500}{1+r^*} + \frac{1.200}{(1+r^*)^2} = 0$, đặt $x = 1+r^* \implies 5x^2 + 5x - 12 = 0 \implies x = 1,12788 \implies r^* = 12,79\%$. Tại $r = 10\%$ (dưới điểm giao nhau), $\text{NPV}_A = -1.000 + \frac{900}{1,1} + \frac{400}{1,21} = 148,76\text{ USD}$ còn $\text{NPV}_B = -1.500 + \frac{400}{1,1} + \frac{1.600}{1,21} = 185,95\text{ USD} \implies$ chọn Dự án B.`
@@ -742,9 +742,9 @@ window.TCDN_DATA.writtenProblems.push(
   // ===== BÀI 4 =====
   {
     id: 4,
-    title: "Bài 4: Bầu dồn phiếu, Điểm bàng quan EBIT–EPS & MM (Ross Ch. 15–16)",
+    title: "Bài 4: Biểu quyết tích lũy (Bầu dồn phiếu), Điểm bàng quan EBIT–EPS & MM (Ross Ch. 15–16)",
     chapters: "Ross Ch. 15–16",
-    promptHtml: String.raw`<p><strong>Phần (a) Bầu dồn phiếu (Ross Ch. 15):</strong> Một công ty có $S = 250.000$ cổ phần biểu quyết và bầu $M = 4$ ghế Hội đồng quản trị theo cơ chế bầu dồn phiếu.</p>
+    promptHtml: String.raw`<p><strong>Phần (a) Biểu quyết tích lũy / Bầu dồn phiếu (Ross Ch. 15):</strong> Một công ty có $S = 250.000$ cổ phần biểu quyết và bầu $M = 4$ ghế Hội đồng quản trị theo cơ chế biểu quyết tích lũy (bầu dồn phiếu).</p>
 <p><strong>Phần (b) &amp; (c) Cấu trúc vốn (Ross Ch. 16):</strong> Pacific Logistics hiện tài trợ 100% bằng vốn cổ phần với 200.000 cổ phiếu giá 20 USD/cp (tổng giá trị 4.000.000 USD). Công ty so sánh <strong>Phương án A (Không nợ)</strong> với <strong>Phương án B (Có đòn bẩy)</strong>: vay vĩnh viễn $D = 1.200.000\text{ USD}$ ở lãi suất $R_D = 8\%$ ($I = 96.000\text{ USD}$) để mua lại cổ phiếu tại giá 20 USD/cp. Giả sử chi phí vốn không đòn bẩy $R_0 = 10\%$ và $\text{EBIT}$ kỳ vọng vĩnh viễn là 400.000 USD/năm.</p>`,
     parts: [
       {
@@ -937,7 +937,7 @@ window.TCDN_DATA.flashcards.push(
     id: 14,
     chapterId: "ross-ch15",
     chapterLabel: "Ross — Chương 15",
-    front: "Công thức tính số cổ phần tối thiểu để đảm bảo thắng N ghế (trong M ghế) theo Bầu dồn phiếu?",
+    front: "Công thức tính số cổ phần tối thiểu để đảm bảo thắng N ghế (trong M ghế) theo Biểu quyết tích lũy (Bầu dồn phiếu)?",
     back: String.raw`$$\text{Số cổ phần tối thiểu} = \left\lfloor \frac{N \times S}{M + 1} \right\rfloor + 1$$ Bẫy: chia cho $M + 1$ (không phải $M$) và luôn cộng thêm 1 ngay cả khi phép chia ra số nguyên chẵn.`
   },
   {
@@ -953,7 +953,7 @@ window.TCDN_DATA.flashcards.push(
     id: 16,
     chapterId: "gitman-ch13",
     chapterLabel: "Gitman — Chương 13",
-    front: "Công thức Điểm hòa vốn kinh doanh (Q_BE, S_BE) và Độ lớn đòn bẩy hoạt động (DOL)?",
+    front: String.raw`Công thức Điểm hòa vốn kinh doanh ($Q_{BE}, S_{BE}$) và Độ lớn đòn bẩy hoạt động ($\text{DOL}$)?`,
     back: String.raw`$$Q_{BE} = \frac{FC}{P - VC}, \quad S_{BE} = \frac{FC}{1 - VC/P}, \quad \text{DOL} = \frac{Q(P - VC)}{Q(P - VC) - FC} = \frac{\%\Delta\text{EBIT}}{\%\Delta\text{Doanh thu}}$$`
   },
   {
@@ -976,14 +976,14 @@ window.TCDN_DATA.flashcards.push(
     id: 19,
     chapterId: "ross-ch16",
     chapterLabel: "Ross — Chương 16",
-    front: "Định đề MM I và II khi KHÔNG có thuế (T_C = 0)?",
+    front: String.raw`Định đề MM I và II khi KHÔNG có thuế ($T_C = 0$)?`,
     back: String.raw`$$V_L = V_U = \frac{\text{EBIT}}{R_0}, \qquad R_E = R_0 + \frac{D}{E}(R_0 - R_D), \qquad \text{WACC} = R_0$$ Nhờ đòn bẩy tự tạo (homemade leverage), cấu trúc vốn không ảnh hưởng tới giá trị doanh nghiệp.`
   },
   {
     id: 20,
     chapterId: "ross-ch16",
     chapterLabel: "Ross — Chương 16",
-    front: "Định đề MM I và II khi CÓ thuế TNDN (T_C > 0)?",
+    front: String.raw`Định đề MM I và II khi CÓ thuế TNDN ($T_C > 0$)?`,
     back: String.raw`$$V_L = V_U + T_C D \quad \text{với } V_U = \frac{\text{EBIT}(1 - T_C)}{R_0}$$ $$R_E = R_0 + \frac{D}{E}(1 - T_C)(R_0 - R_D), \qquad \text{WACC} = R_0\left(1 - \frac{T_C D}{V_L}\right)$$ Bẫy: nhớ nhân $(1 - T_C)$ vào $\text{EBIT}$ khi tính $V_U$.`
   },
   {
@@ -999,7 +999,7 @@ window.TCDN_DATA.flashcards.push(
     id: 22,
     chapterId: "ross-ch19",
     chapterLabel: "Ross — Chương 19",
-    front: "Giá cổ phiếu giảm khi nào và bằng bao nhiêu nếu có thuế cổ tức T_D và thuế lãi vốn T_CG?",
+    front: String.raw`Giá cổ phiếu giảm khi nào và bằng bao nhiêu nếu có thuế cổ tức $T_D$ và thuế lãi vốn $T_{CG}$?`,
     back: String.raw`Giá giảm vào Ngày giao dịch không hưởng quyền (Ex-dividend Date) — ngay trước ngày chốt danh sách. Mức giảm: $\Delta P = D \cdot \frac{1 - T_D}{1 - T_{CG}}$ (bằng $D$ khi miễn thuế).`
   },
   {
@@ -1038,14 +1038,14 @@ window.TCDN_DATA.flashcards.push(
     id: 27,
     chapterId: "ross-ch27",
     chapterLabel: "Ross — Chương 27",
-    front: "Mô hình Baumol xác định số dư tiền mặt ban đầu tối ưu C* và tổng chi phí?",
+    front: String.raw`Mô hình Baumol xác định số dư tiền mặt ban đầu tối ưu $C^*$ và tổng chi phí?`,
     back: String.raw`$$C^* = \sqrt{\frac{2FT}{R}}, \qquad \text{Tiền mặt BQ} = \frac{C^*}{2}, \qquad \text{Tổng chi phí} = \frac{C^*}{2}R + \frac{T}{C^*}F$$ Tại $C^*$, chi phí cơ hội luôn bằng chi phí giao dịch.`
   },
   {
     id: 28,
     chapterId: "ross-ch27",
     chapterLabel: "Ross — Chương 27",
-    front: "Mô hình Miller–Orr (L, Z*, H*, C̄) và Bẫy đơn vị thời gian kinh điển?",
+    front: String.raw`Mô hình Miller–Orr ($L, Z^*, H^*, \bar{C}$) và Bẫy đơn vị thời gian kinh điển?`,
     back: String.raw`$$Z^* = L + \left(\frac{3F\sigma^2}{4R_{\text{ngày}}}\right)^{1/3}, \qquad H^* = 3Z^* - 2L, \qquad \bar{C} = \frac{4Z^* - L}{3}$$ Bẫy: $\sigma^2$ là phương sai ngày, nên $R$ phải là lãi suất ngày ($R_{\text{năm}}/365$); nhớ bình phương độ lệch chuẩn $\sigma$ nếu đề cho $\sigma$.`
   },
 
